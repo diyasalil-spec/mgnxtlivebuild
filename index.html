@@ -785,29 +785,32 @@ if(!reduce)setInterval(function(){if(vis&&!pause&&!document.hidden)go(cur+1)},70
 window.addEventListener('resize',function(){tr.scrollTo({left:cur*tr.clientWidth,behavior:'auto'})});
 mark();
 })();</script><style id="v2-solid">
-/* THEME: solid base + white blocks. Remove this whole block to return to the cream site. */
-:root{--base:#170C3F;--ground:#170C3F;--panel:#21124F;--ink:#FFFFFF;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.18);--soft:#B9B3D6;--soft2:rgba(255,255,255,.76);--mark:rgba(227,107,255,.30);--dot:rgba(255,255,255,.14);
---g1:#0062FF;--g2:#7B3BFF;--g3:#E36BFF;--grad:linear-gradient(120deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%)}
-html,body{background:#0D0628!important}
+/* THEME: solid base + white blocks, aqua-mint gradient. Remove this whole block to return to the cream site. */
+:root{--base:#06121A;--ground:#06121A;--panel:#0C1E29;--ink:#FFFFFF;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.18);--soft:#A9C2C8;--soft2:rgba(255,255,255,.76);--mark:rgba(143,243,207,.28);--dot:rgba(255,255,255,.14);
+--g1:#0062FF;--g2:#4CCFEA;--g3:#8FF3CF;--g4:#D2FFEC;--deep:#06121A;--grad:linear-gradient(125deg,var(--g1) -12%,var(--g2) 20%,var(--g3) 60%,var(--g4) 100%)}
+html,body{background:#02090E!important}
 .frame{background:var(--ground);color:var(--ink);border-color:rgba(255,255,255,.28)}
 /* white blocks */
-.hr,.win,.tmv,.cgrid,.cwrap,#fcar,.fcard,.insg{--ground:#FFFFFF;--panel:#FFFFFF;--ink:#111213;--muted:rgba(17,18,19,.5);--line:rgba(17,18,19,.12);--soft:#8C8F91;--soft2:rgba(17,18,19,.6);--mark:rgba(123,59,255,.16);--dot:rgba(17,18,19,.10);background-color:#FFFFFF;color:#111213}
-/* gradient heroes on inner pages */
-main:not([data-page=home])>section:first-of-type>.hl{background:radial-gradient(130% 95% at 50% -18%,var(--g3) 0%,var(--g2) 36%,#2B167F 66%,var(--base) 100%)!important;color:#fff}
-main:not([data-page=home])>section:first-of-type>.hl::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,transparent 18%,#000 70%);mask-image:linear-gradient(180deg,transparent 18%,#000 70%);pointer-events:none}
-main:not([data-page=home])>section:first-of-type>.hl>*{position:relative}
-main:not([data-page=home])>section:first-of-type>.hl .sub{color:rgba(255,255,255,.88)}
-.btn{background:var(--grad);border-color:transparent;color:#fff}
-.dots.panel{background-color:var(--g2)!important;background-image:radial-gradient(rgba(255,255,255,.34) 1px,transparent 1px),var(--grad)!important;background-size:22px 22px,cover!important}
-/* more white blocks: venture logos, the build track, the demo list */
-article.sec .l,section:has(>.track),.v2cap,section.sec:has(.win.live)>.l{--ground:#FFFFFF;--panel:#FFFFFF;--ink:#111213;--muted:rgba(17,18,19,.5);--line:rgba(17,18,19,.12);--soft:#8C8F91;--soft2:rgba(17,18,19,.6);--mark:rgba(123,59,255,.16);--dot:rgba(17,18,19,.10);background-color:#FFFFFF;color:#111213}
-#v2-ventures,#v2-founders{background:var(--grad)!important;border-bottom-color:transparent!important}
-#v2-ventures>.hl,#v2-ventures>.hr,#v2-founders>.hl,#v2-founders>.hr{background:transparent!important;color:#fff!important;--ink:#fff;--muted:rgba(255,255,255,.7);--soft2:rgba(255,255,255,.85);--line:rgba(255,255,255,.3)}
+.hr,.win,.tmv,.cwrap,#fcar,.fcard,.insg,.ccard,article.sec .l,section:has(>.track),.v2cap,section.sec:has(.win.live)>.l{--ground:#FFFFFF;--panel:#FFFFFF;--ink:#111213;--muted:rgba(17,18,19,.5);--line:rgba(17,18,19,.12);--soft:#8C8F91;--soft2:rgba(17,18,19,.6);--mark:rgba(76,207,234,.26);--dot:rgba(17,18,19,.10);background-color:#FFFFFF;color:#111213}
 .cgrid{background:transparent!important}
 #c-hub .cgrid{height:auto!important;min-height:0!important;max-height:none!important;align-self:flex-start;width:100%}
-.ccard{--ground:#FFFFFF;--ink:#111213;--muted:rgba(17,18,19,.5);--line:rgba(17,18,19,.12);--soft2:rgba(17,18,19,.6);background:#FFFFFF;color:#111213}
-a.ccard:hover{background:#F1ECFF}
+a.ccard:hover{background:#E9FBF6}
+/* gradient areas carry dark text */
+main:not([data-page=home])>section:first-of-type>.hl,#v2-ventures,#v2-founders{--ink:#06121A;--muted:rgba(6,18,26,.62);--soft2:rgba(6,18,26,.78);--line:rgba(6,18,26,.22);--mark:rgba(0,98,255,.2)}
+main:not([data-page=home])>section:first-of-type>.hl{background:var(--grad)!important;color:#06121A!important}
+main:not([data-page=home])>section:first-of-type>.hl::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(6,18,26,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(6,18,26,.08) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,transparent 10%,#000 75%);mask-image:linear-gradient(180deg,transparent 10%,#000 75%);pointer-events:none}
+main:not([data-page=home])>section:first-of-type>.hl>*{position:relative}
+main:not([data-page=home])>section:first-of-type>.hl :is(h1,.h1m,.h1,.sub){color:#06121A!important}
+main:not([data-page=home])>section:first-of-type>.hl .sub{opacity:.8}
+#v2-ventures,#v2-founders{background:var(--grad)!important;border-bottom-color:transparent!important;color:#06121A!important}
+#v2-ventures>.hl,#v2-ventures>.hr,#v2-founders>.hl,#v2-founders>.hr{background:transparent!important;color:#06121A!important;border-color:rgba(6,18,26,.22)!important}
+#v2-ventures :is(h2,p,span,.pill),#v2-founders :is(h2,p,span,.pill){color:#06121A!important;border-color:rgba(6,18,26,.4)}
+.dots.panel{background-color:var(--g3)!important;background-image:radial-gradient(rgba(6,18,26,.22) 1px,transparent 1px),var(--grad)!important;background-size:22px 22px,cover!important}
+/* underline: white on the dark base, cobalt on white blocks and on the gradient */
 .frame .mk::after{filter:brightness(0) invert(1)}
-.hr .mk::after,.win .mk::after,.tmv .mk::after,.ccard .mk::after,.cwrap .mk::after,.fcard .mk::after,article.sec .l .mk::after,section.sec:has(.win.live)>.l .mk::after{filter:none}
+:is(.hr,.win,.tmv,.ccard,.cwrap,.fcard,article.sec .l,section.sec:has(.win.live)>.l,#v2-ventures,#v2-founders) .mk::after,main:not([data-page=home])>section:first-of-type>.hl .mk::after{filter:none!important}
+#v2-ventures .h2x .mk,#v2-founders .h2x .mk{color:#06121A!important;-webkit-text-fill-color:#06121A!important}
+#v2-ventures .btn.o,#v2-founders .btn.o{color:#06121A!important;border-color:#06121A!important;background:transparent!important}
+#v2-ventures .btn.o:hover,#v2-founders .btn.o:hover{background:#06121A!important;color:#fff!important}
 </style>
 </body></html>
