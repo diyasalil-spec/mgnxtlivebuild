@@ -778,4 +778,30 @@ var vis=false;if('IntersectionObserver' in window)new IntersectionObserver(funct
 if(!reduce)setInterval(function(){if(vis&&!pause&&!document.hidden)go(cur+1)},7000);
 window.addEventListener('resize',function(){tr.scrollTo({left:cur*tr.clientWidth,behavior:'auto'})});
 mark();
-})();</script></body></html>
+})();</script><style id="v2-solid">
+/* THEME: solid base + white blocks. Remove this whole block to return to the cream site. */
+:root{--base:#170C3F;--ground:#170C3F;--panel:#21124F;--ink:#FFFFFF;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.18);--soft:#B9B3D6;--soft2:rgba(255,255,255,.76);--mark:rgba(227,107,255,.30);--dot:rgba(255,255,255,.14);
+--g1:#0062FF;--g2:#7B3BFF;--g3:#E36BFF;--grad:linear-gradient(120deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%)}
+html,body{background:#0D0628!important}
+.frame{background:var(--ground);color:var(--ink);border-color:rgba(255,255,255,.28)}
+/* white blocks */
+.hr,.win,.tmv,.cgrid,.cwrap,#fcar,.fcard,.insg{--ground:#FFFFFF;--panel:#FFFFFF;--ink:#111213;--muted:rgba(17,18,19,.5);--line:rgba(17,18,19,.12);--soft:#8C8F91;--soft2:rgba(17,18,19,.6);--mark:rgba(123,59,255,.16);--dot:rgba(17,18,19,.10);background-color:#FFFFFF;color:#111213}
+/* gradient heroes on inner pages */
+main:not([data-page=home])>section:first-of-type>.hl{background:radial-gradient(130% 95% at 50% -18%,var(--g3) 0%,var(--g2) 36%,#2B167F 66%,var(--base) 100%)!important;color:#fff}
+main:not([data-page=home])>section:first-of-type>.hl::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,transparent 18%,#000 70%);mask-image:linear-gradient(180deg,transparent 18%,#000 70%);pointer-events:none}
+main:not([data-page=home])>section:first-of-type>.hl>*{position:relative}
+main:not([data-page=home])>section:first-of-type>.hl .sub{color:rgba(255,255,255,.88)}
+.btn{background:var(--grad);border-color:transparent;color:#fff}
+.dots.panel{background-color:var(--g2)!important;background-image:radial-gradient(rgba(255,255,255,.34) 1px,transparent 1px),var(--grad)!important;background-size:22px 22px,cover!important}
+/* more white blocks: venture logos, the build track, the demo list */
+article.sec .l,section:has(>.track),.v2cap,section.sec:has(.win.live)>.l{--ground:#FFFFFF;--panel:#FFFFFF;--ink:#111213;--muted:rgba(17,18,19,.5);--line:rgba(17,18,19,.12);--soft:#8C8F91;--soft2:rgba(17,18,19,.6);--mark:rgba(123,59,255,.16);--dot:rgba(17,18,19,.10);background-color:#FFFFFF;color:#111213}
+#v2-ventures,#v2-founders{background:var(--grad)!important;border-bottom-color:transparent!important}
+#v2-ventures>.hl,#v2-ventures>.hr,#v2-founders>.hl,#v2-founders>.hr{background:transparent!important;color:#fff!important;--ink:#fff;--muted:rgba(255,255,255,.7);--soft2:rgba(255,255,255,.85);--line:rgba(255,255,255,.3)}
+.cgrid{background:transparent!important}
+#c-hub .cgrid{height:auto!important;min-height:0!important;max-height:none!important;align-self:flex-start;width:100%}
+.ccard{--ground:#FFFFFF;--ink:#111213;--muted:rgba(17,18,19,.5);--line:rgba(17,18,19,.12);--soft2:rgba(17,18,19,.6);background:#FFFFFF;color:#111213}
+a.ccard:hover{background:#F1ECFF}
+.frame .mk::after{filter:brightness(0) invert(1)}
+.hr .mk::after,.win .mk::after,.tmv .mk::after,.ccard .mk::after,.cwrap .mk::after,.fcard .mk::after,article.sec .l .mk::after,section.sec:has(.win.live)>.l .mk::after{filter:none}
+</style>
+</body></html>

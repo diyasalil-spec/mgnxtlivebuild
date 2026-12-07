@@ -11,3 +11,7 @@ Things hidden on the site on purpose, so they can be brought back later.
 # To do later
 
 - **Team photo for each founder quote on the landing.** Waiting on individual photos for every venture team. Once they are all in, build one team image per venture from the individual portraits and place it beside that venture's quote in the home carousel. (Noted 7 Dec 2026. VidyaAI photos received: Jaysheel plus three team members, names and roles still needed.)
+
+# Theme trial
+
+- **7 Dec 2026: solid colour base with white blocks.** The whole look lives in one block at the end of `index.html`, `<style id="v2-solid">`. Delete that block and the site returns to the cream version. The base colour and the three gradient colours are the variables at the top of the block (`--base`, `--g1`, `--g2`, `--g3`).
