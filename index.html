@@ -855,4 +855,20 @@ main:not([data-page=home])>section:first-of-type>.hl .sub{opacity:.8}
 article.sec[id] .acts .btn{background:var(--vc)!important;border-color:var(--vc)!important;color:#fff!important}
 article.sec[id] .acts .btn:hover{filter:brightness(.9)}
 article.sec[id] .win .pips i.on{background:var(--vc)!important}
-</style></body></html>
+</style><style id="v2-mnav">
+.mnb{display:none}
+@media(max-width:760px){
+.hdr{flex-wrap:nowrap!important;align-items:center!important;position:relative}
+.hdr .brand{width:auto!important;border:0!important;flex:none;padding:10px 14px!important;gap:8px!important}
+.hdr .brand .logo{height:40px!important}
+.hdr .brand span{font-size:11px!important}
+.mnb{display:inline-flex;align-items:center;gap:8px;margin-left:auto;margin-right:12px;padding:10px 14px;border:1px solid #111213;border-radius:999px;background:#fff;color:#111213;font:500 14px/1 inherit;font-family:inherit;cursor:pointer}
+.mnb i{width:16px;height:10px;border-top:2px solid #111213;border-bottom:2px solid #111213;display:block}
+.hdr.open .mnb{background:#111213;color:#fff}.hdr.open .mnb i{border-color:#fff}
+.hdr nav{display:none!important;position:absolute;left:0;right:0;top:100%;z-index:60;background:#fff;border-top:1px solid rgba(17,18,19,.12);border-bottom:1px solid #111213;padding:8px 14px 16px!important;flex-direction:column;flex-wrap:nowrap!important;align-items:stretch!important;gap:0!important;margin:0}
+.hdr.open nav{display:flex!important}
+.hdr nav>a{padding:14px 4px!important;font-size:18px;border-radius:0!important;border-bottom:1px solid rgba(17,18,19,.1);color:#111213!important;box-shadow:none!important}
+.hdr nav .menu{margin-top:12px}.hdr nav .menu summary{display:flex;justify-content:center}
+.hdr nav .menu .pop{position:static!important;width:auto!important;box-shadow:none!important;margin-top:8px}
+}
+</style><script id="v2-mnav-js">(function(){var h=document.querySelector('.hdr');if(!h||h.querySelector('.mnb'))return;var b=document.createElement('button');b.type='button';b.className='mnb';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menu');b.innerHTML='<i aria-hidden="true"></i>Menu';h.insertBefore(b,h.querySelector('nav'));function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}b.addEventListener('click',function(){set(!h.classList.contains('open'))});h.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});window.addEventListener('hashchange',function(){set(false)})})();</script></body></html>
