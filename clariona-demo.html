@@ -1464,7 +1464,29 @@ body{
 }
 
 </style>
-<style>.demo-page-bar{display:none!important}.brand-logo{display:none!important}</style>
+<style>
+.demo-page-bar{display:none!important}.brand-logo{display:none!important}
+html,body{overflow:hidden!important}
+@media(min-width:961px){
+.demo-page,.demo-page-main,#product.product-experience,.experience-scroll-track{min-height:0!important;height:100vh!important;padding:0!important}
+.demo-page-main .experience-pin,.experience-pin{padding:0!important;min-height:0!important;height:100vh!important;align-items:stretch!important}
+.experience-stage{max-width:none!important;gap:0!important;height:100vh}
+.dash-mockup-wrap{padding-inline:0!important;height:100vh}
+.dash-bar{display:none!important}
+.dash-mockup,.dash-mockup--immersive,.demo-page-main .dash-mockup--immersive{border-radius:0!important;box-shadow:none!important;height:100vh!important;min-height:0!important;max-height:none!important}
+.experience-arrow{width:38px!important;height:38px!important;font-size:18px!important}
+.experience-arrow--prev{left:auto!important;right:60px!important;top:auto!important;bottom:12px!important;transform:none!important}
+.experience-arrow--next{right:14px!important;top:auto!important;bottom:12px!important;transform:none!important}
+.experience-arrow:hover,.experience-arrow:active{transform:none!important}
+.experience-dots{position:absolute!important;left:auto;right:112px;bottom:20px;z-index:7;padding:7px 10px!important;pointer-events:auto;background:rgba(255,255,255,.86);border-radius:99px;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+#product.product-experience::before{display:none!important}
+}
+@media(max-width:960px){
+.demo-page-main .experience-pin,.experience-pin{padding:10px 10px 12px!important;min-height:0!important}
+.demo-page-main .experience-scroll-track{min-height:0!important}
+.dash-dots{display:none!important}
+}
+</style>
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
