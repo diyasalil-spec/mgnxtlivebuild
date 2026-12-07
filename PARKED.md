@@ -16,3 +16,4 @@ Things hidden on the site on purpose, so they can be brought back later.
 
 - **7 Dec 2026: solid colour base with white blocks.** The whole look lives in one block at the end of `index.html`, `<style id="v2-solid">`. Delete that block and the site returns to the cream version. The base colour and the three gradient colours are the variables at the top of the block (`--base`, `--g1`, `--g2`, `--g3`).
 - **7 Dec 2026, later: violet replaced with aqua and mint.** Violet clashed with the logo. Base is now near-black `#06121A`; the gradient runs blue `#0062FF` (a corner only), aqua `#4CCFEA`, mint `#8FF3CF`, pale mint `#D2FFEC`, with dark text on gradient areas. The violet version is kept as a backup and can be restored.
+- **7 Dec 2026, later still: dark base replaced with pale mint.** Black was too contrasting. Base is now `#E3F5F1` with dark text; white blocks and the gradient are unchanged. The dark-base version is kept as a backup.
