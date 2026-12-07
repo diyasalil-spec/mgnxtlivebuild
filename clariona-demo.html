@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Clariona | Product Demo</title>
+<link rel="icon" href="favicon.png?v=1" type="image/png">
+<link rel="apple-touch-icon" href="favicon.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.28.1/dist/tabler-icons.min.css">
+<style>
+
+/* ── Standalone page chrome ─────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+html,body{
+  height:100%;
+  background:var(--bg);
+  color:var(--text1);
+  font-family:var(--font-ui);
+  -webkit-font-smoothing:antialiased;
+}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  letter-spacing:-.011em;
+  transition:background .35s,color .35s;
+  overflow-x:hidden;
+}
+.demo-page{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+}
+.demo-page-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:0.85rem var(--section-x);
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+.demo-page-bar a{
+  color:var(--text2);
+  text-decoration:none;
+  font-size:0.875rem;
+  font-weight:500;
+}
+.demo-page-bar a:hover{color:var(--text1)}
+.demo-page-title{
+  font-size:0.875rem;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  color:var(--text1);
+}
+.demo-page-main{flex:1;display:flex;flex-direction:column}
+.demo-page-main .product-experience{flex:1}
+/* Fill viewport without landing-page scroll-track pinning */
+@media (min-width:961px){
+  .demo-page-main .experience-scroll-track{
+    height:auto;
+    min-height:calc(100vh - 56px);
+    min-height:calc(100dvh - 56px);
+  }
+  .demo-page-main .experience-pin{
+    position:relative;
+    top:auto;
+    height:auto;
+    min-height:calc(100vh - 56px);
+    min-height:calc(100dvh - 56px);
+    padding-top:calc(var(--space-5) + 0.5rem);
+  }
+  .demo-page-main .dash-mockup--immersive{
+    height:min(88dvh, calc(100dvh - 7rem));
+  }
+}
+@media (max-width:960px){
+  .demo-page-main .experience-pin{
+    padding-top:1rem;
+  }
+}
+
+/* ── THEME TOKENS ──────────────────────────────────────────────────── */
+:root{
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+  --bg:       #F4F5F7;
+  --bg2:      #EBEEF3;
+  --surface:  rgba(255,255,255,.72);
+  --navy:     #05101F;
+  --navy2:    #0B1B30;
+  --text1:    #1D1D1F;
+  --text2:    #515154;
+  --text3:    #86868B;
+  --blue:     #0071E3;
+  --blue2:    #147CE5;
+  --blue-dim: rgba(0,113,227,.10);
+  --amber:    #A34500;
+  --amber-dim:#FEF0D9;
+  --green:    #145A2E;
+  --green-dim:#D4F7E0;
+  --red:      #8B1A1A;
+  --red-dim:  #FDE8E8;
+  --border:   rgba(0,0,0,.08);
+  --border2:  rgba(0,0,0,.12);
+  --radius:   14px;
+  --radius-lg:22px;
+  --radius-xl:28px;
+  --radius-pill: 999px;
+  --glass: rgba(255,255,255,.52);
+  --glass-border: rgba(255,255,255,.28);
+  --glass-highlight: inset 0 0.5px 0 rgba(255,255,255,.78);
+  --glass-shadow: 0 10px 40px rgba(15,23,42,.08), 0 1px 2px rgba(15,23,42,.04);
+  --glass-edge: 0 0 0 0 rgba(0,0,0,0);
+  --glass-blur: blur(32px) saturate(180%);
+
+  /* layout */
+  --page-max: 1200px;
+  --prose-max: 680px;
+  --nav-h: 88px;
+  --section-x: clamp(1.25rem, 5vw, 4rem);
+
+  /* vertical spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3.5rem;
+  --stack-gap: var(--space-4);
+  --stack-gap-tight: var(--space-3);
+  --stack-gap-loose: var(--space-5);
+  --section-header-mb: var(--space-6);
+  --section-pad-y: var(--space-5);
+  --content-stack-gap: var(--space-4);
+  --demo-gap: var(--space-3);
+  --demo-gap-lg: var(--space-4);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 0.45s;
+  --dur-med: 0.75s;
+  --stagger-tight: 0.08s;
+  --stagger-normal: 0.12s;
+  --reveal-y: 16px;
+}
+[data-theme="dark"]{
+  --bg:       #060D1F;
+  --bg2:      #0D1630;
+  --surface:  rgba(18,28,52,.62);
+  --text1:    #F5F5F7;
+  --text2:    #A1A1A6;
+  --text3:    #6E6E73;
+  --blue:     #2997FF;
+  --blue2:    #64B5FF;
+  --blue-dim: rgba(41,151,255,.14);
+  --amber:    #FCD34D;
+  --amber-dim:rgba(245,158,11,.12);
+  --border:   rgba(255,255,255,.10);
+  --border2:  rgba(255,255,255,.16);
+  --glass: rgba(16,26,48,.52);
+  --glass-border: rgba(255,255,255,.1);
+  --glass-highlight: inset 0 0.5px 0 rgba(255,255,255,.16);
+  --glass-shadow: 0 16px 48px rgba(0,0,0,.28);
+  --glass-edge: 0 0 0 0.5px rgba(255,255,255,.1);
+}
+
+body{
+  font-family:var(--font-ui);
+  background:var(--bg);
+  color:var(--text1);
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:-.011em;
+  transition:background .35s,color .35s;
+  overflow-x:hidden;
+}
+
+.logo-mark img,
+.brand-logo{
+  width:36px;height:36px;border-radius:0;
+  object-fit:contain;
+}
+.brand-logo--light{display:block}
+.logo-mark img.brand-logo--dark,
+.brand-logo--dark,
+.foot-logo img.brand-logo--dark,
+.dash-logo-mark img.brand-logo--dark{display:none}
+[data-theme="dark"] .logo-mark img.brand-logo--light,
+[data-theme="dark"] .brand-logo--light,
+[data-theme="dark"] .foot-logo img.brand-logo--light,
+[data-theme="dark"] .dash-logo-mark img.brand-logo--light{display:none}
+[data-theme="dark"] .logo-mark img.brand-logo--dark,
+[data-theme="dark"] .brand-logo--dark,
+[data-theme="dark"] .foot-logo img.brand-logo--dark,
+[data-theme="dark"] .dash-logo-mark img.brand-logo--dark{display:block}
+.dash-logo-mark .brand-logo{width:100%;height:100%}
+
+/* ── PRODUCT EXPERIENCE ──────────────────────────────────────────── */
+#product.product-experience{
+  padding:0;
+  background:#0E1829;
+  scroll-snap-align:none;
+  min-height:auto;height:auto;max-height:none;
+  overflow:visible;
+}
+[data-theme="dark"] #product.product-experience{background:#050C1A}
+#product.product-experience::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(27,79,216,.15) 0%,transparent 72%);
+}
+[data-theme="dark"] #product.product-experience::before{
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(96,165,250,.08) 0%,transparent 72%);
+}
+#product .experience-scroll-hint{color:rgba(255,255,255,.38)}
+#product .experience-scroll-hint::after{background:rgba(255,255,255,.2)}
+#product .experience-dot{background:rgba(255,255,255,.22)}
+#product .experience-dot.is-active{background:#60A5FA;width:18px}
+#product .experience-dot:hover{background:rgba(96,165,250,.7)}
+.experience-scroll-track{
+  position:relative;width:100%;
+  padding-bottom:var(--space-4);
+}
+.experience-pin{
+  width:100%;min-height:auto;
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(var(--nav-h) + var(--space-4)) var(--section-x) var(--space-5);
+  box-sizing:border-box;
+}
+.experience-stage{
+  position:relative;width:100%;
+  max-width:var(--page-max);
+  display:flex;flex-direction:column;align-items:center;
+  gap:var(--space-3);
+}
+.experience-scroll-hint{
+  display:none;
+}
+.experience-frame-cap{display:none}
+
+/* dashboard mockup */
+.dash-mockup{
+  background:var(--navy);border-radius:var(--radius-xl);overflow:hidden;
+  border:none;
+  box-shadow:0 0 0 0.5px rgba(255,255,255,.12), 0 28px 80px rgba(6,13,31,.32), inset 0 0.5px 0 rgba(255,255,255,.12);
+  display:flex;flex-direction:column;
+  width:100%;
+}
+.dash-mockup--immersive{
+  height:min(92dvh,calc(100dvh - var(--nav-h) - 1.5rem));
+  min-height:min(520px,85dvh);
+}
+.dash-mockup-wrap{
+  position:relative;
+  width:100%;
+  padding-inline:clamp(52px, 5.5vw, 68px);
+  box-sizing:border-box;
+}
+.experience-arrow{
+  position:absolute;top:50%;z-index:6;
+  width:48px;height:48px;border-radius:50%;
+  border:none;padding:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:22px;color:rgba(255,255,255,.92);
+  background:rgba(16,36,72,.55);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 0 0 0.5px rgba(255,255,255,.18), 0 10px 28px rgba(6,13,31,.28);
+  transform:translateY(-50%);
+  transition:transform .45s var(--ease-spring), background .35s var(--ease-out), color .35s var(--ease-out), opacity .35s var(--ease-out);
+}
+.experience-arrow:hover{
+  background:rgba(27,79,216,.88);
+  transform:translateY(-50%) scale(1.06);
+}
+.experience-arrow:active{transform:translateY(-50%) scale(.96)}
+.experience-arrow--prev{left:0}
+.experience-arrow--next{right:0}
+[data-theme="light"] .experience-arrow{
+  color:var(--text1);
+  background:rgba(255,255,255,.82);
+  box-shadow:var(--glass-edge), var(--glass-shadow), var(--glass-highlight);
+}
+[data-theme="light"] .experience-arrow:hover{
+  background:var(--blue);color:#fff;
+}
+.experience-viewport{
+  position:relative;flex:1;min-height:0;overflow:hidden;
+}
+.experience-frame{
+  position:absolute;inset:0;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .6s var(--ease-spring),transform .6s var(--ease-spring),visibility .6s;
+  transform:translateX(18px) translateY(6px);
+  will-change:opacity,transform;
+}
+.experience-frame.is-active{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0) translateY(0);
+}
+.experience-frame.is-exit-left{
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(-18px) translateY(0);
+}
+.experience-frame.is-exit-right{
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(18px) translateY(0);
+}
+.experience-frame .dash-main{
+  position:absolute;inset:0;padding:var(--space-4) var(--space-5);
+  overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.12) transparent;
+}
+.experience-frame .dash-main::-webkit-scrollbar{width:4px}
+.experience-frame .dash-main::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.12);border-radius:4px;
+}
+.scene-intro{
+  margin-bottom:var(--demo-gap-lg);padding-bottom:var(--demo-gap);
+  border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0;
+}
+.scene-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.dash-section-title{
+  font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);margin-bottom:var(--demo-gap-lg);
+}
+.demo-num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mi-badge.tag-economy{background:rgba(139,92,246,.1);color:#C4B5FD;border-color:rgba(139,92,246,.2)}
+.mi-badge.tag-security{background:rgba(34,197,94,.08);color:#86EFAC;border-color:rgba(34,197,94,.15)}
+.mi-badge.tag-policy{background:rgba(59,130,246,.1);color:#93C5FD;border-color:rgba(59,130,246,.2)}
+.mi-score.score-high{color:#FCD34D}
+.mi-score.score-med{color:#93C5FD}
+[data-theme="light"] .mi-badge.tag-economy{background:#EDE9FE;color:#5B21B6;border-color:#DDD6FE}
+[data-theme="light"] .mi-badge.tag-security{background:#DCFCE7;color:#166534;border-color:#BBF7D0}
+[data-theme="light"] .mi-badge.tag-policy{background:#DBEAFE;color:#1E40AF;border-color:#BFDBFE}
+[data-theme="light"] .mi-score.score-high{color:#B45309}
+[data-theme="light"] .mi-score.score-med{color:#1D4ED8}
+
+/* ── Demo: Dashboard (platform-style) ────────────────────────────── */
+.platform-dash{display:flex;flex-direction:column;gap:var(--demo-gap-lg);flex:1}
+.pd-greeting{
+  font-size:14px;font-weight:700;
+  color:rgba(255,255,255,.92);letter-spacing:-.02em;line-height:1.2;
+}
+[data-theme="light"] .pd-greeting{color:var(--text1)}
+.pd-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.pd-tabs{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:3px}
+.pd-tab{
+  font-size:10px;font-weight:600;padding:5px 10px;border-radius:6px;
+  color:rgba(255,255,255,.45);white-space:nowrap;
+}
+.pd-tab.active{background:rgba(27,79,216,.85);color:#fff}
+.pd-period{
+  display:flex;align-items:center;gap:5px;font-size:10px;font-weight:500;
+  color:rgba(255,255,255,.45);padding:5px 10px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);
+}
+.pd-period i{font-size:12px;opacity:.7}
+.pd-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--demo-gap);align-items:stretch}
+.pd-kpi{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:.65rem .7rem .55rem;position:relative;overflow:hidden;
+}
+.pd-kpi::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;opacity:.85;
+}
+.pd-kpi.kpi-green::after{background:linear-gradient(90deg,#22C55E,#86EFAC)}
+.pd-kpi.kpi-blue::after{background:linear-gradient(90deg,#3B82F6,#93C5FD)}
+.pd-kpi.kpi-red::after{background:linear-gradient(90deg,#EF4444,#FCA5A5)}
+.pd-kpi-label{font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.38);margin-bottom:.3rem;line-height:1.3}
+.pd-kpi-val{font-size:18px;font-weight:700;color:rgba(255,255,255,.92);line-height:1;font-variant-numeric:tabular-nums}
+.pd-kpi-delta{
+  display:inline-flex;align-items:center;gap:2px;margin-top:.35rem;
+  font-size:9px;font-weight:600;padding:2px 6px;border-radius:100px;
+}
+.pd-kpi-delta.up{background:rgba(34,197,94,.12);color:#86EFAC}
+.pd-kpi-delta.down{background:rgba(239,68,68,.12);color:#FCA5A5}
+.pd-feeds{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;flex:1;min-height:0}
+.pd-feed-col{display:flex;flex-direction:column;gap:.4rem;min-height:0}
+.pd-feed-title{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:.1rem}
+.pd-feed-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:9px;padding:.65rem .75rem;flex:1;min-height:0;
+  display:flex;flex-direction:column;gap:.4rem;
+}
+.pd-feed-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.pd-feed-title-text{font-size:11px;font-weight:600;color:rgba(255,255,255,.88);line-height:1.4}
+.pd-feed-snippet{font-size:10px;color:rgba(255,255,255,.42);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pd-feed-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.pd-tag{
+  font-size:8px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.45);
+}
+.pd-tag.social{background:rgba(239,68,68,.1);color:#FCA5A5}
+.pd-tag.neg{background:rgba(239,68,68,.08);color:#F87171}
+.pd-tag.disc{background:rgba(27,79,216,.1);color:#93C5FD}
+.pd-tag.time{color:rgba(255,255,255,.35);background:transparent;padding-left:0}
+.pd-mini-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.pd-mini{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:9px;padding:.55rem .65rem;
+}
+.pd-mini-label{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.32);margin-bottom:.35rem}
+.pd-mini-bars{display:flex;align-items:flex-end;gap:3px;height:28px}
+.pd-mini-bar{flex:1;border-radius:2px 2px 0 0;background:rgba(96,165,250,.45);min-height:4px}
+.pd-mini-bar:nth-child(2){height:70%;background:rgba(96,165,250,.65)}
+.pd-mini-bar:nth-child(3){height:45%}
+.pd-mini-bar:nth-child(4){height:85%;background:#F87171}
+.pd-mini-bar:nth-child(5){height:55%}
+.pd-sentiment-row{display:flex;gap:4px;height:8px;border-radius:100px;overflow:hidden;margin-top:2px}
+.pd-sent-seg{height:100%}
+.pd-sent-seg.neg{background:#F87171;flex:41}
+.pd-sent-seg.pos{background:#4ADE80;flex:38}
+.pd-sent-seg.neu{background:rgba(255,255,255,.15);flex:21}
+.pd-region-dots{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:2px}
+.pd-region-dot{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.08)}
+.pd-region-dot.hot{background:#F87171}
+.pd-region-dot.warm{background:#F59E0B}
+.pd-region-dot.cool{background:#4ADE80}
+
+/* ── Demo: Issues (platform-style) ───────────────────────────────── */
+.platform-issues{display:flex;flex-direction:column;gap:.55rem;flex:1;min-height:0}
+.pi-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.pi-perspective{
+  display:flex;gap:3px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;padding:3px;
+}
+.pi-perspective span{
+  font-size:9px;font-weight:600;padding:4px 8px;border-radius:6px;
+  color:rgba(255,255,255,.4);white-space:nowrap;
+}
+.pi-perspective span.active{background:rgba(27,79,216,.8);color:#fff}
+.pi-filters{display:flex;gap:4px;flex-wrap:wrap}
+.pi-filter{
+  font-size:9px;font-weight:500;padding:4px 8px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.4);
+  background:rgba(255,255,255,.03);display:flex;align-items:center;gap:4px;
+}
+.pi-filter i{font-size:11px;opacity:.6}
+.pi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.pi-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;padding:.7rem .75rem;display:flex;flex-direction:column;gap:.45rem;
+}
+.pi-tags{display:flex;flex-wrap:wrap;gap:4px}
+.pi-tag{
+  font-size:8px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 7px;border-radius:100px;border:1px solid;
+}
+.pi-tag.crit{background:rgba(239,68,68,.1);color:#FCA5A5;border-color:rgba(239,68,68,.25)}
+.pi-tag.high{background:rgba(245,158,11,.1);color:#FCD34D;border-color:rgba(245,158,11,.2)}
+.pi-tag.med{background:rgba(59,130,246,.1);color:#93C5FD;border-color:rgba(59,130,246,.2)}
+.pi-tag.scope{background:rgba(255,255,255,.05);color:rgba(255,255,255,.45);border-color:rgba(255,255,255,.1)}
+.pi-tag.pub{background:rgba(27,79,216,.1);color:#93C5FD;border-color:rgba(27,79,216,.2)}
+.pi-tag.topic{background:rgba(139,92,246,.1);color:#C4B5FD;border-color:rgba(139,92,246,.2)}
+.pi-title{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.35}
+.pi-desc{font-size:10px;color:rgba(255,255,255,.42);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pi-metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem .4rem;
+  padding:.5rem 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);
+}
+.pi-metric-label{
+  display:flex;align-items:center;gap:3px;font-size:7px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:2px;
+}
+.pi-metric-label i{font-size:9px;opacity:.55}
+.pi-metric-val{font-size:12px;font-weight:700;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+.pi-metric-val.neg{color:#F87171}
+.pi-metric-val.hot{color:#FCA5A5}
+.pi-foot{
+  display:flex;gap:.65rem;font-size:8px;color:rgba(255,255,255,.32);
+}
+.pi-foot span{display:flex;align-items:center;gap:3px}
+[data-theme="light"] .pd-tab{color:var(--text2)}
+[data-theme="light"] .pd-tab.active{background:var(--blue);color:#fff}
+[data-theme="light"] .pd-tabs,[data-theme="light"] .pd-period,[data-theme="light"] .pi-perspective,[data-theme="light"] .pi-filter{background:var(--bg2);border-color:var(--border);color:var(--text2)}
+[data-theme="light"] .pd-kpi,[data-theme="light"] .pd-feed-card,[data-theme="light"] .pd-mini,[data-theme="light"] .pi-card{background:var(--surface);border-color:var(--border)}
+[data-theme="light"] .pd-kpi-label,[data-theme="light"] .pd-feed-title,[data-theme="light"] .pd-mini-label,[data-theme="light"] .pi-metric-label{color:var(--text3)}
+[data-theme="light"] .pd-kpi-val,[data-theme="light"] .pd-feed-title-text,[data-theme="light"] .pi-title,[data-theme="light"] .pi-metric-val{color:var(--text1)}
+[data-theme="light"] .pd-feed-snippet,[data-theme="light"] .pi-desc,[data-theme="light"] .pi-foot{color:var(--text3)}
+[data-theme="light"] .pd-kpi-delta.up{background:#DCFCE7;color:#166534}
+[data-theme="light"] .pd-kpi-delta.down{background:#FEE2E2;color:#B91C1C}
+[data-theme="light"] .pd-tag{background:var(--bg2);color:var(--text2)}
+[data-theme="light"] .pd-tag.social{background:#FEE2E2;color:#991B1B}
+[data-theme="light"] .pd-tag.neg{background:#FEE2E2;color:#B91C1C}
+[data-theme="light"] .pd-tag.disc{background:#DBEAFE;color:#1E40AF}
+[data-theme="light"] .pi-perspective span{color:var(--text2)}
+[data-theme="light"] .pi-perspective span.active{background:var(--blue);color:#fff}
+[data-theme="light"] .pi-tag.crit{background:#FEE2E2;color:#991B1B;border-color:#FECACA}
+[data-theme="light"] .pi-tag.high{background:#FEF3C7;color:#92400E;border-color:#FDE68A}
+[data-theme="light"] .pi-tag.med{background:#DBEAFE;color:#1E40AF;border-color:#BFDBFE}
+[data-theme="light"] .pi-tag.scope{background:var(--bg2);color:var(--text2);border-color:var(--border)}
+[data-theme="light"] .pi-tag.pub{background:var(--blue-dim);color:var(--blue);border-color:rgba(27,79,216,.2)}
+[data-theme="light"] .pi-tag.topic{background:#EDE9FE;color:#5B21B6;border-color:#DDD6FE}
+[data-theme="light"] .pi-metrics{border-color:var(--border)}
+[data-theme="light"] .pi-metric-val.neg,[data-theme="light"] .pi-metric-val.hot{color:#DC2626}
+
+/* ── Demo: Alerts / Response workspace ───────────────────────────── */
+.response-workspace{display:flex;flex-direction:column;gap:.75rem;flex:1}
+.rw-hero{
+  background:rgba(255,255,255,.04);border:1px solid rgba(239,68,68,.22);
+  border-radius:12px;padding:1rem 1.15rem;
+}
+.rw-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.rw-issue-tag{
+  display:inline-block;font-size:9px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:#FCA5A5;margin-bottom:.3rem;
+}
+.rw-issue-title{
+  font-size:14px;font-weight:600;
+  color:rgba(255,255,255,.92);line-height:1.3;letter-spacing:-.01em;
+}
+.rw-countdown{text-align:right;flex-shrink:0}
+.rw-countdown-val{
+  display:block;font-size:26px;font-weight:700;
+  color:#F87171;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+}
+.rw-countdown-unit{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+.rw-sla-bar{height:5px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden;margin-bottom:.45rem}
+.rw-sla-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#F59E0B,#EF4444);width:0}
+.rw-sla-meta{display:flex;justify-content:space-between;font-size:9px;color:rgba(255,255,255,.35);font-weight:500}
+.rw-sla-meta strong{color:rgba(255,255,255,.55);font-weight:600}
+.rw-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:.65rem}
+.rw-block{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:.85rem .95rem;
+}
+.rw-block-title{
+  font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);margin-bottom:.65rem;
+}
+.rw-block-title.row{display:flex;justify-content:space-between;align-items:center}
+.rw-workflow{display:flex;flex-direction:column;gap:0}
+.rw-step{
+  display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;
+  padding:.45rem 0;position:relative;
+}
+.rw-step:not(:last-child)::after{
+  content:'';position:absolute;left:8px;top:22px;bottom:-2px;width:1px;
+  background:rgba(255,255,255,.1);
+}
+.rw-step-dot{
+  width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;
+  background:rgba(255,255,255,.04);color:rgba(255,255,255,.35);z-index:1;
+}
+.rw-step.done .rw-step-dot{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.35);color:#86EFAC}
+.rw-step.active .rw-step-dot{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.4);color:#FCA5A5;box-shadow:0 0 0 3px rgba(239,68,68,.12)}
+.rw-step.pending .rw-step-dot{border-style:dashed;opacity:.55}
+.rw-step-name{font-size:11px;font-weight:500;color:rgba(255,255,255,.75)}
+.rw-step.active .rw-step-name{color:rgba(255,255,255,.92);font-weight:600}
+.rw-step.pending .rw-step-name{color:rgba(255,255,255,.4)}
+.rw-step-status{font-size:9px;font-weight:600;color:rgba(255,255,255,.32);white-space:nowrap}
+.rw-step.done .rw-step-status{color:#86EFAC}
+.rw-step.active .rw-step-status{color:#FCA5A5}
+.rw-tasks{display:flex;flex-direction:column;gap:.45rem}
+.rw-task{
+  display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;
+  padding:.55rem .6rem;border-radius:8px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+}
+.rw-avatar{
+  width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;letter-spacing:.02em;flex-shrink:0;
+}
+.rw-avatar.a1{background:rgba(27,79,216,.2);color:#93C5FD}
+.rw-avatar.a2{background:rgba(139,92,246,.18);color:#C4B5FD}
+.rw-avatar.a3{background:rgba(245,158,11,.15);color:#FCD34D}
+.rw-task-body{min-width:0}
+.rw-task-title{font-size:11px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.3;margin-bottom:1px}
+.rw-task-meta{font-size:9px;color:rgba(255,255,255,.38)}
+.rw-task-due{font-size:10px;font-weight:700;color:rgba(255,255,255,.7);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rw-task-due.urgent{color:#F87171}
+.rw-assets .rw-block{padding-bottom:.75rem}
+.rw-asset-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.rw-asset{
+  border-radius:9px;border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03);padding:.55rem;min-height:72px;
+  display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden;
+}
+.rw-asset-label{font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.rw-asset.ready{border-color:rgba(34,197,94,.2)}
+.rw-asset.ready .rw-asset-label{color:#86EFAC}
+.rw-asset.generating{border-color:rgba(27,79,216,.25)}
+.rw-asset.generating .rw-asset-label{color:#93C5FD}
+.rw-asset.pending{opacity:.55}
+.rw-asset-vis{flex:1;display:flex;align-items:flex-end;gap:3px;padding-top:2px}
+.rw-bar-mini{width:100%;border-radius:2px;background:rgba(96,165,250,.55)}
+.rw-bar-mini:nth-child(1){height:14px}
+.rw-bar-mini:nth-child(2){height:22px;background:rgba(96,165,250,.75)}
+.rw-bar-mini:nth-child(3){height:10px;background:rgba(96,165,250,.4)}
+.rw-sparkline{
+  width:100%;height:28px;display:block;
+}
+.rw-slide-lines{display:flex;flex-direction:column;gap:3px;width:100%;padding-top:4px}
+.rw-slide-lines span{height:3px;border-radius:2px;background:rgba(255,255,255,.12)}
+.rw-slide-lines span:first-child{width:85%;background:rgba(255,255,255,.22)}
+.rw-slide-lines span:nth-child(2){width:65%}
+.rw-slide-lines span:nth-child(3){width:45%}
+.rw-faq-lines span{height:3px;border-radius:2px;background:rgba(255,255,255,.1);display:block;margin-bottom:3px}
+.rw-faq-lines span:nth-child(1){width:90%}
+.rw-faq-lines span:nth-child(2){width:70%}
+.rw-asset-badge{
+  position:absolute;top:5px;right:5px;font-size:7px;font-weight:700;
+  padding:2px 5px;border-radius:100px;letter-spacing:.04em;
+}
+.rw-asset.ready .rw-asset-badge{background:rgba(34,197,94,.15);color:#86EFAC}
+.rw-asset.generating .rw-asset-badge{background:rgba(27,79,216,.15);color:#93C5FD}
+.rw-asset.generating::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(96,165,250,.08) 50%,transparent 60%);
+  animation:rw-shimmer 1.8s ease-in-out infinite;
+}
+@keyframes rw-shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.rw-queue{display:flex;gap:.45rem}
+.rw-queue-item{
+  flex:1;display:flex;align-items:center;gap:7px;padding:.5rem .65rem;
+  border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  font-size:10px;color:rgba(255,255,255,.55);
+}
+.rw-queue-item .demo-num{margin-left:auto;font-weight:700;color:rgba(255,255,255,.75)}
+.rw-assets-count{font-size:9px;font-weight:600;color:rgba(255,255,255,.45)}
+.rw-queue-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+[data-theme="light"] .rw-hero{background:#FFF5F5;border-color:#FECACA}
+[data-theme="light"] .rw-issue-tag{color:#B91C1C}
+[data-theme="light"] .rw-issue-title{color:var(--text1)}
+[data-theme="light"] .rw-countdown-val{color:#DC2626}
+[data-theme="light"] .rw-countdown-unit,[data-theme="light"] .rw-sla-meta{color:var(--text3)}
+[data-theme="light"] .rw-sla-meta strong{color:var(--text2)}
+[data-theme="light"] .rw-sla-bar{background:var(--border)}
+[data-theme="light"] .rw-block{background:var(--surface);border-color:var(--border)}
+[data-theme="light"] .rw-block-title{color:var(--text3)}
+[data-theme="light"] .rw-step-name{color:var(--text1)}
+[data-theme="light"] .rw-step.pending .rw-step-name{color:var(--text3)}
+[data-theme="light"] .rw-step-status{color:var(--text3)}
+[data-theme="light"] .rw-step.done .rw-step-status{color:#166534}
+[data-theme="light"] .rw-step.active .rw-step-status{color:#B91C1C}
+[data-theme="light"] .rw-step:not(:last-child)::after{background:var(--border)}
+[data-theme="light"] .rw-step-dot{background:var(--bg2);border-color:var(--border2);color:var(--text3)}
+[data-theme="light"] .rw-step.done .rw-step-dot{background:#DCFCE7;border-color:#BBF7D0;color:#166534}
+[data-theme="light"] .rw-step.active .rw-step-dot{background:#FEE2E2;border-color:#FECACA;color:#B91C1C;box-shadow:0 0 0 3px rgba(239,68,68,.1)}
+[data-theme="light"] .rw-task{background:var(--bg2);border-color:var(--border)}
+[data-theme="light"] .rw-task-title{color:var(--text1)}
+[data-theme="light"] .rw-task-meta{color:var(--text3)}
+[data-theme="light"] .rw-task-due{color:var(--text2)}
+[data-theme="light"] .rw-task-due.urgent{color:#DC2626}
+[data-theme="light"] .rw-asset{background:var(--bg2);border-color:var(--border)}
+[data-theme="light"] .rw-asset.ready{border-color:#BBF7D0}
+[data-theme="light"] .rw-asset.ready .rw-asset-label{color:#166534}
+[data-theme="light"] .rw-asset.generating{border-color:#BFDBFE}
+[data-theme="light"] .rw-asset.generating .rw-asset-label{color:#1D4ED8}
+[data-theme="light"] .rw-slide-lines span{background:var(--border)}
+[data-theme="light"] .rw-slide-lines span:first-child{background:var(--border2)}
+[data-theme="light"] .rw-faq-lines span{background:var(--border)}
+[data-theme="light"] .rw-queue-item{background:var(--bg2);border-color:var(--border);color:var(--text2)}
+[data-theme="light"] .rw-queue-item .demo-num{color:var(--text1)}
+[data-theme="light"] .rw-assets-count{color:var(--text3)}
+
+/* ── Demo: Sources ───────────────────────────────────────────────── */
+.sources-workspace{display:flex;flex-direction:column;gap:.45rem;flex:1}
+.src-focus{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.45rem .65rem;border-radius:8px;
+  background:rgba(27,79,216,.08);border:1px solid rgba(27,79,216,.18);
+  font-size:10px;color:rgba(255,255,255,.55);
+}
+.src-focus strong{color:rgba(255,255,255,.88);font-weight:600}
+.src-focus-tag{
+  font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#93C5FD;background:rgba(27,79,216,.15);padding:3px 8px;border-radius:100px;white-space:nowrap;
+}
+.src-kpis{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;
+}
+.src-kpi{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:9px;padding:.5rem .55rem;text-align:center;
+}
+.src-kpi-val{
+  display:block;font-size:14px;font-weight:700;
+  color:rgba(255,255,255,.9);line-height:1;margin-bottom:.15rem;font-variant-numeric:tabular-nums;
+}
+.src-kpi-label{
+  font-size:7px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);line-height:1.3;
+}
+.src-channels{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem}
+.src-channel{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:9px;padding:.5rem .6rem;display:flex;flex-direction:column;gap:.35rem;
+}
+.src-ch-head{display:flex;align-items:center;gap:7px}
+.src-ch-icon{
+  width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;flex-shrink:0;
+}
+.src-channel.tv .src-ch-icon{background:rgba(139,92,246,.15);color:#C4B5FD}
+.src-channel.print .src-ch-icon{background:rgba(107,114,128,.15);color:#D1D5DB}
+.src-channel.online .src-ch-icon{background:rgba(27,79,216,.15);color:#93C5FD}
+.src-channel.social .src-ch-icon{background:rgba(239,68,68,.12);color:#FCA5A5}
+.src-ch-type{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);flex:1;min-width:0}
+.src-ch-reach{font-size:11px;font-weight:700;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;white-space:nowrap}
+.src-ch-reach.hot{color:#FCA5A5}
+.src-ch-bar{height:3px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden}
+.src-ch-bar-fill{height:100%;border-radius:100px;width:0}
+.src-channel.tv .src-ch-bar-fill{background:#A78BFA}
+.src-channel.print .src-ch-bar-fill{background:#9CA3AF}
+.src-channel.online .src-ch-bar-fill{background:#60A5FA}
+.src-channel.social .src-ch-bar-fill{background:#F87171}
+[data-theme="light"] .src-focus{background:var(--blue-dim);border-color:rgba(27,79,216,.2);color:var(--text2)}
+[data-theme="light"] .src-focus strong{color:var(--text1)}
+[data-theme="light"] .src-focus-tag{color:var(--blue);background:rgba(27,79,216,.1)}
+[data-theme="light"] .src-kpi,[data-theme="light"] .src-channel{background:var(--surface);border-color:var(--border)}
+[data-theme="light"] .src-kpi-val,[data-theme="light"] .src-ch-reach{color:var(--text1)}
+[data-theme="light"] .src-kpi-label,[data-theme="light"] .src-ch-type{color:var(--text3)}
+[data-theme="light"] .src-ch-reach.hot{color:#B91C1C}
+[data-theme="light"] .src-ch-bar{background:var(--border)}
+.src-drivers{display:flex;flex-direction:column;gap:.4rem;flex:1;min-height:0}
+.src-drivers-title{
+  font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);margin-top:.15rem;
+}
+.src-driver{
+  display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:9px;padding:.5rem .6rem;
+}
+.src-driver-icon{
+  width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;flex-shrink:0;
+}
+.src-driver-icon.x{background:rgba(255,255,255,.07);color:#E2E8F0}
+.src-driver-icon.tv{background:rgba(139,92,246,.15);color:#C4B5FD}
+.src-driver-icon.online{background:rgba(27,79,216,.15);color:#93C5FD}
+.src-driver-body{min-width:0}
+.src-driver-text{
+  font-size:10.5px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.src-driver-meta{font-size:8.5px;color:rgba(255,255,255,.38);margin-top:1px}
+.src-driver-reach{font-size:11px;font-weight:700;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums;white-space:nowrap}
+.src-driver-reach.hot{color:#FCA5A5}
+[data-theme="light"] .src-drivers-title{color:var(--text3)}
+[data-theme="light"] .src-driver{background:var(--surface);border-color:var(--border)}
+[data-theme="light"] .src-driver-text{color:var(--text1)}
+[data-theme="light"] .src-driver-meta{color:var(--text3)}
+[data-theme="light"] .src-driver-reach{color:var(--text1)}
+[data-theme="light"] .src-driver-reach.hot{color:#B91C1C}
+
+/* ── Demo: Source of Truth ───────────────────────────────────────── */
+.misinfo-panel{align-items:stretch;gap:.75rem}
+.mp-post{
+  padding:.8rem .9rem;margin-bottom:.45rem;
+  display:flex;flex-direction:column;
+}
+.mp-post:last-child{margin-bottom:0}
+.mp-text{
+  font-size:11px;line-height:1.5;margin-bottom:.45rem;flex:1;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.mp-col-head{margin-bottom:.6rem;padding-bottom:.6rem;font-size:9px}
+.sot-summary{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.75rem;flex-shrink:0;
+}
+.sot-stat{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:9px;padding:.55rem .6rem;text-align:center;
+}
+.sot-stat-val{
+  display:block;font-size:15px;font-weight:700;color:rgba(255,255,255,.9);
+  line-height:1;margin-bottom:.2rem;font-variant-numeric:tabular-nums;
+}
+.sot-stat-val.ok{color:#86EFAC}
+.sot-stat-label{
+  font-size:7px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);line-height:1.3;
+}
+[data-theme="light"] .sot-stat{background:var(--surface);border-color:var(--border)}
+[data-theme="light"] .sot-stat-val{color:var(--text1)}
+[data-theme="light"] .sot-stat-val.ok{color:#166534}
+[data-theme="light"] .sot-stat-label{color:var(--text3)}
+
+/* ── Demo: Communication workspace ───────────────────────────────── */
+.comm-workspace{display:flex;flex-direction:column;gap:.65rem;flex:1;min-height:0}
+.cw-alert{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
+  padding:.7rem .85rem;border-radius:10px;
+  background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);
+}
+.cw-alert-left{min-width:0;flex:1}
+.cw-alert-eyebrow{
+  display:block;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#FCA5A5;margin-bottom:.25rem;
+}
+.cw-alert-title{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.35;margin-bottom:.35rem}
+.cw-alert-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:9px;color:rgba(255,255,255,.4)}
+.cw-meta-pill{
+  font-size:8px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 7px;border-radius:100px;border:1px solid;
+}
+.cw-meta-pill.crit{background:rgba(239,68,68,.12);color:#FCA5A5;border-color:rgba(239,68,68,.25)}
+.cw-meta-pill.sla{color:#FCD34D;border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.1)}
+.cw-alert-actions{display:flex;gap:6px;flex-shrink:0}
+.cw-btn{
+  font-size:10px;font-weight:600;padding:7px 12px;border-radius:8px;white-space:nowrap;
+  border:1px solid transparent;line-height:1.2;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.cw-btn i{font-size:12px}
+.cw-btn.primary{background:var(--blue);color:#fff;border-color:rgba(27,79,216,.5);box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+.cw-btn.ghost{background:rgba(255,255,255,.04);color:rgba(255,255,255,.65);border-color:rgba(255,255,255,.1)}
+.cw-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:.6rem;flex:1;min-height:0}
+.cw-panel{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:.75rem .85rem;display:flex;flex-direction:column;min-height:0;
+}
+.cw-panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  margin-bottom:.55rem;flex-shrink:0;
+}
+.cw-section-title{
+  font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);
+}
+.cw-panel-count{font-size:9px;font-weight:600;color:#86EFAC}
+.cw-channels{display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;max-height:148px;overflow-y:auto}
+.cw-channel{
+  display:grid;grid-template-columns:16px 28px 1fr auto auto;gap:8px;align-items:center;
+  padding:.5rem .55rem;border-radius:8px;
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);
+}
+.cw-channel.on{border-color:rgba(34,197,94,.18);background:rgba(34,197,94,.04)}
+.cw-ch-check{
+  width:16px;height:16px;border-radius:4px;display:flex;align-items:center;justify-content:center;
+  background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);color:#86EFAC;font-size:10px;
+}
+.cw-channel:not(.on) .cw-ch-check{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:transparent}
+.cw-ch-icon{
+  width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;
+}
+.cw-ch-icon.x{background:rgba(255,255,255,.07);color:#E2E8F0}
+.cw-ch-icon.doc{background:rgba(27,79,216,.15);color:#93C5FD}
+.cw-ch-icon.ig{background:rgba(236,72,153,.12);color:#F9A8D4}
+.cw-ch-icon.wa{background:rgba(34,197,94,.12);color:#86EFAC}
+.cw-ch-icon.fb{background:rgba(59,130,246,.12);color:#93C5FD}
+.cw-ch-icon.li{background:rgba(14,116,144,.15);color:#67E8F9}
+.cw-ch-body{min-width:0}
+.cw-ch-name{font-size:11px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.25}
+.cw-ch-preview{
+  font-size:9px;color:rgba(255,255,255,.38);line-height:1.35;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cw-ch-format{
+  font-size:8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:2px 6px;border-radius:4px;white-space:nowrap;
+}
+.cw-ch-format.text{background:rgba(255,255,255,.06);color:rgba(255,255,255,.45)}
+.cw-ch-format.visual{background:rgba(139,92,246,.12);color:#C4B5FD}
+.cw-ch-status{font-size:9px;font-weight:600;color:#86EFAC;white-space:nowrap}
+.cw-preview-body{flex:1;display:flex;flex-direction:column;gap:.5rem;min-height:0}
+.cw-infographic{
+  flex:1;border-radius:8px;border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(160deg,rgba(27,79,216,.12) 0%,rgba(255,255,255,.02) 55%);
+  padding:.65rem;display:flex;flex-direction:column;gap:.45rem;min-height:88px;
+}
+.cw-ig-title{font-size:10px;font-weight:700;color:rgba(255,255,255,.88);letter-spacing:-.01em}
+.cw-ig-sub{font-size:8px;color:rgba(255,255,255,.4);margin-bottom:.15rem}
+.cw-ig-chart{display:flex;align-items:flex-end;gap:4px;height:36px;padding-top:.2rem}
+.cw-ig-bar{flex:1;border-radius:3px 3px 0 0;background:rgba(96,165,250,.5);min-height:6px}
+.cw-ig-bar.accent{background:#60A5FA;height:85%}
+.cw-ig-bar.mid{height:55%}
+.cw-ig-bar.low{height:30%;opacity:.6}
+.cw-ig-facts{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.cw-ig-fact{
+  font-size:8px;padding:4px 6px;border-radius:5px;
+  background:rgba(255,255,255,.05);color:rgba(255,255,255,.55);line-height:1.35;
+}
+.cw-ig-fact strong{display:block;color:rgba(255,255,255,.82);font-weight:600;font-size:9px}
+.cw-verified{
+  display:flex;align-items:center;gap:5px;font-size:9px;color:#86EFAC;
+  padding:.45rem .55rem;border-radius:7px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.15);
+}
+.cw-verified i{font-size:12px}
+.cw-deploy{
+  border-radius:10px;border:1px solid rgba(27,79,216,.2);
+  background:rgba(27,79,216,.08);padding:.65rem .85rem;
+}
+.cw-deploy-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem;
+}
+.cw-deploy-title{font-size:10px;font-weight:600;color:rgba(255,255,255,.85)}
+.cw-deploy-pct{font-size:10px;font-weight:700;color:#93C5FD;font-variant-numeric:tabular-nums}
+.cw-deploy-bar{height:4px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden;margin-bottom:.5rem}
+.cw-deploy-fill{height:100%;width:0;border-radius:100px;background:linear-gradient(90deg,#1B4FD8,#60A5FA)}
+.cw-deploy-channels{display:flex;flex-wrap:wrap;gap:4px}
+.cw-deploy-chip{
+  font-size:8px;font-weight:600;padding:3px 7px;border-radius:100px;
+  background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);display:flex;align-items:center;gap:3px;
+}
+.cw-deploy-chip.done{background:rgba(34,197,94,.12);color:#86EFAC}
+.cw-deploy-chip.live{background:rgba(27,79,216,.15);color:#93C5FD}
+.cw-deploy-chip i{font-size:9px}
+[data-theme="light"] .cw-alert{background:#FEF2F2;border-color:#FECACA}
+[data-theme="light"] .cw-alert-eyebrow{color:#B91C1C}
+[data-theme="light"] .cw-alert-title{color:var(--text1)}
+[data-theme="light"] .cw-alert-meta{color:var(--text3)}
+[data-theme="light"] .cw-meta-pill.crit{background:#FEE2E2;color:#991B1B;border-color:#FECACA}
+[data-theme="light"] .cw-meta-pill.sla{background:#FEF3C7;color:#92400E;border-color:#FDE68A}
+[data-theme="light"] .cw-btn.ghost{background:var(--bg2);color:var(--text2);border-color:var(--border)}
+[data-theme="light"] .cw-panel,[data-theme="light"] .cw-channel,[data-theme="light"] .cw-deploy{background:var(--surface);border-color:var(--border)}
+[data-theme="light"] .cw-channel.on{background:#F0FDF4;border-color:#BBF7D0}
+[data-theme="light"] .cw-section-title,[data-theme="light"] .cw-ch-preview{color:var(--text3)}
+[data-theme="light"] .cw-ch-name,[data-theme="light"] .cw-deploy-title,[data-theme="light"] .cw-ig-title{color:var(--text1)}
+[data-theme="light"] .cw-ch-format.text{background:var(--bg2);color:var(--text2)}
+[data-theme="light"] .cw-ch-format.visual{background:#EDE9FE;color:#5B21B6}
+[data-theme="light"] .cw-infographic{background:linear-gradient(160deg,var(--blue-dim) 0%,var(--surface) 60%);border-color:var(--border)}
+[data-theme="light"] .cw-ig-sub,[data-theme="light"] .cw-ig-fact{color:var(--text3)}
+[data-theme="light"] .cw-ig-fact{background:var(--bg2)}
+[data-theme="light"] .cw-ig-fact strong{color:var(--text1)}
+[data-theme="light"] .cw-verified{background:#DCFCE7;border-color:#BBF7D0;color:#166534}
+[data-theme="light"] .cw-deploy{background:var(--blue-dim);border-color:rgba(27,79,216,.15)}
+[data-theme="light"] .cw-deploy-pct{color:var(--blue)}
+[data-theme="light"] .cw-deploy-bar{background:var(--border)}
+[data-theme="light"] .cw-deploy-chip{background:var(--bg2);color:var(--text2)}
+[data-theme="light"] .cw-deploy-chip.done{background:#DCFCE7;color:#166534}
+[data-theme="light"] .cw-deploy-chip.live{background:var(--blue-dim);color:var(--blue)}
+
+
+.section-header{max-width:var(--prose-max);margin:0 auto var(--section-header-mb);text-align:center}
+.section-header--dark .section-h2{color:#fff}
+.overline{
+  display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--blue);margin-bottom:0;
+}
+.overline--on-dark{color:rgba(41,151,255,.9)}
+.section-h2{
+  font-size:clamp(32px,4.6vw,52px);font-weight:700;line-height:1.08;
+  letter-spacing:-.032em;margin-bottom:0;
+}
+.section-h2 em{color:var(--blue);font-style:italic;font-weight:650}
+.section-h2--on-dark{color:#fff}
+.section-sub{font-size:17px;color:var(--text2);line-height:1.55;font-weight:400}
+.dash-bar{
+  padding:10px 16px;background:rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+  backdrop-filter:blur(16px);
+}
+.live-badge{margin-left:auto}
+.dash-dots{display:flex;gap:7px;padding:0 4px;align-items:center}
+.dd{
+  width:12px;height:12px;border-radius:50%;
+  box-shadow:inset 0 0 0 0.5px rgba(0,0,0,.22), inset 0 1px 1px rgba(255,255,255,.35);
+}
+.dd.r{background:radial-gradient(circle at 32% 28%, #FF8E88 0%, #FF5F57 62%, #E04840 100%)}
+.dd.y{background:radial-gradient(circle at 32% 28%, #FFE08A 0%, #FEBC2E 62%, #E0A01A 100%)}
+.dd.g{background:radial-gradient(circle at 32% 28%, #62E078 0%, #28C840 62%, #1AAD32 100%)}
+.dash-scene-label{
+  display:none;font-size:10px;font-weight:600;letter-spacing:.06em;
+  color:rgba(255,255,255,.45);white-space:nowrap;margin-right:.5rem;
+}
+[data-theme="light"] .dash-scene-label{color:var(--text3)}
+.dash-url{
+  flex:1;min-width:0;background:rgba(255,255,255,.08);border-radius:999px;
+  padding:5px 14px;font-size:11px;color:rgba(255,255,255,.45);
+  font-family:var(--font-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-align:center;letter-spacing:-.01em;
+}
+.dash-body{display:grid;grid-template-columns:200px 1fr;flex:1;min-height:0;align-items:stretch}
+.dash-sidebar{
+  background:rgba(255,255,255,.025);
+  border-right:1px solid rgba(255,255,255,.06);
+  padding:1.25rem;
+}
+.dash-logo{display:flex;align-items:center;gap:8px;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.dash-logo-mark{
+  width:24px;height:24px;border-radius:0;overflow:visible;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  background:transparent;padding:0;
+}
+.dash-logo-mark img{width:100%;height:100%;object-fit:contain}
+.dash-logo-name{font-size:13px;font-weight:600;color:rgba(255,255,255,.8)}
+.dash-nav-item{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;
+  font-size:12px;color:rgba(255,255,255,.35);margin-bottom:2px;cursor:pointer;
+  border-left:2px solid transparent;
+  transition:color .35s var(--ease-out),background .35s var(--ease-out),border-color .35s var(--ease-out);
+}
+.dash-nav-item:hover:not(.active){background:rgba(255,255,255,.04);color:rgba(255,255,255,.55)}
+.dash-nav-item.is-past{color:rgba(255,255,255,.52)}
+.dash-nav-item.active{
+  background:rgba(27,79,216,.18);color:#93C5FD;
+  border-left-color:#60A5FA;
+}
+[data-theme="light"] .dash-nav-item.is-past{color:var(--text2)}
+[data-theme="light"] .dash-nav-item.active{
+  background:var(--blue-dim);color:var(--blue);border-left-color:var(--blue);
+}
+.dash-nav-step{
+  font-size:9px;font-weight:700;letter-spacing:.06em;
+  color:rgba(255,255,255,.22);width:14px;flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+}
+.dash-nav-item.active .dash-nav-step{color:rgba(96,165,250,.85)}
+.dash-nav-item.is-past .dash-nav-step{color:rgba(255,255,255,.4)}
+[data-theme="light"] .dash-nav-step{color:var(--text3)}
+[data-theme="light"] .dash-nav-item.active .dash-nav-step{color:var(--blue)}
+.scene-intro-eyebrow{
+  display:block;font-size:10px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:#60A5FA;margin-bottom:.25rem;
+}
+.scene-intro-title{
+  font-size:clamp(16px,2vw,20px);font-weight:700;
+  color:rgba(255,255,255,.95);line-height:1.25;letter-spacing:-.02em;
+}
+/* Demo window: Inter only — no display serif at small sizes */
+.experience-frame .dash-main,
+.experience-frame .dash-main .scene-intro-title,
+.experience-frame .dash-main .pd-greeting,
+.experience-frame .dash-main .pd-kpi-val,
+.experience-frame .dash-main .rw-issue-title,
+.experience-frame .dash-main .rw-countdown-val,
+.experience-frame .dash-main .src-kpi-val,
+.experience-frame .dash-main .src-ch-reach,
+.experience-frame .dash-main .mi-score,
+.experience-frame .dash-main .sp-val,
+.experience-frame .dash-main .cw-countdown-val{
+  font-family:var(--font-ui);
+}
+[data-theme="light"] .scene-intro{border-bottom-color:var(--border)}
+[data-theme="light"] .scene-intro-eyebrow{color:var(--blue)}
+[data-theme="light"] .scene-intro-title{color:var(--text1)}
+.dash-kpi.crit .dash-kpi-val{color:#FCA5A5}
+[data-theme="light"] .dash-kpi{background:var(--surface);border-color:var(--border)}
+[data-theme="light"] .dash-kpi-val{color:var(--text1)}
+[data-theme="light"] .dash-kpi-label{color:var(--text3)}
+[data-theme="light"] .dash-kpi.crit .dash-kpi-val{color:#DC2626}
+.dash-nav-item i{font-size:14px}
+.dash-sidebar-foot{
+  margin-top:auto;padding-top:1rem;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+.dash-tenant-badge{
+  display:flex;align-items:flex-start;gap:7px;
+  font-size:10px;line-height:1.45;color:rgba(255,255,255,.4);
+  padding:.5rem .25rem 0;
+}
+.dash-tenant-badge i{font-size:12px;margin-top:1px;flex-shrink:0;color:rgba(96,165,250,.7)}
+[data-theme="light"] .dash-sidebar-foot{border-top-color:var(--border)}
+[data-theme="light"] .dash-tenant-badge{color:var(--text3)}
+[data-theme="light"] .dash-tenant-badge i{color:var(--blue)}
+.dash-sidebar{display:flex;flex-direction:column;min-height:100%}
+.dash-main{padding:1.25rem;overflow:hidden}
+
+/* issue cards in mockup */
+.mock-issue{transition:border-color .2s}
+.mock-issue:hover{border-color:rgba(27,79,216,.35)}
+.mi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.55rem}
+.mi-badges{display:flex;gap:6px;flex-wrap:wrap}
+.mi-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:100px;letter-spacing:.06em;border:1px solid}
+.mi-badge.crit{background:rgba(239,68,68,.12);color:#FCA5A5;border-color:rgba(239,68,68,.25)}
+.mi-badge.high{background:rgba(245,158,11,.1);color:#FCD34D;border-color:rgba(245,158,11,.2)}
+.mi-badge.med{background:rgba(59,130,246,.1);color:#93C5FD;border-color:rgba(59,130,246,.2)}
+.mi-score{font-weight:800;color:#fff;font-family:var(--font-ui);line-height:1}
+.mi-title{color:rgba(255,255,255,.85);font-weight:500;margin-bottom:.45rem}
+.mi-meta{color:rgba(255,255,255,.32);display:flex;flex-wrap:wrap}
+.mi-meta span:not(:last-child)::after{content:'·';margin-left:.5rem;opacity:.6}
+.live-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);
+  color:#86EFAC;border-radius:100px;font-size:9px;font-weight:600;letter-spacing:.08em;
+  padding:3px 9px;
+}
+.live-dot{width:5px;height:5px;border-radius:50%;background:#22C55E;animation:bpulse 2s ease-in-out infinite}
+@keyframes bpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+.sp-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+}
+.sp-icon{display:flex;align-items:center;justify-content:center}
+.sp-name{font-size:11px;font-weight:600;color:rgba(255,255,255,.7);margin-bottom:.2rem}
+.sp-val{font-weight:700;color:#fff;font-family:var(--font-ui)}
+.sp-sub{font-size:9px;color:rgba(255,255,255,.32)}
+.sp-bar{height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.sp-fill{height:100%;border-radius:2px;background:var(--blue)}
+
+/* ── DASHBOARD LIGHT MODE OVERRIDES ─────────────────────────────── */
+[data-theme="light"] .dash-mockup{
+  background:#F4F6FB;
+  border:none;
+  box-shadow:0 0 0 0.5px rgba(0,0,0,.08), 0 24px 60px rgba(0,0,0,.09);
+}
+[data-theme="light"] .dash-bar{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+[data-theme="light"] .dash-url{
+  background:rgba(0,0,0,.05);border-radius:999px;
+  color:var(--text3);
+}
+[data-theme="light"] .dash-sidebar{
+  background:#EEF1F8;
+  border-right:1px solid var(--border);
+}
+[data-theme="light"] .dash-logo{
+  border-bottom:1px solid var(--border);
+}
+[data-theme="light"] .dash-logo-name{color:var(--text1)}
+[data-theme="light"] .dash-nav-item{color:var(--text2)}
+[data-theme="light"] .dash-nav-item.active{
+  background:var(--blue-dim);color:var(--blue);
+}
+[data-theme="light"] .dash-main{background:var(--surface)}
+[data-theme="light"] .dash-section-title{color:var(--text3)}
+[data-theme="light"] .cn-outputs--demo .cn-type{color:var(--text3)}
+[data-theme="light"] .mock-issue{
+  background:var(--surface);border:1px solid var(--border);
+}
+[data-theme="light"] .mock-issue:hover{border-color:rgba(27,79,216,.25)}
+[data-theme="light"] .mi-score{color:var(--text1)}
+[data-theme="light"] .mi-title{color:var(--text1)}
+[data-theme="light"] .mi-meta{color:var(--text3)}
+[data-theme="light"] .mi-badge.crit{background:#FEE2E2;color:#991B1B;border-color:#FECACA}
+[data-theme="light"] .mi-badge.high{background:#FEF3C7;color:#92400E;border-color:#FDE68A}
+[data-theme="light"] .mi-badge.med{background:#DBEAFE;color:#1E40AF;border-color:#BFDBFE}
+[data-theme="light"] .live-badge{
+  background:rgba(22,101,52,.1);border-color:rgba(22,101,52,.22);color:#166534;
+}
+[data-theme="light"] .live-dot{background:#16A34A}
+[data-theme="light"] .sp-card{
+  background:var(--surface);border:1px solid var(--border);
+}
+[data-theme="light"] .sp-name{color:var(--text1)}
+[data-theme="light"] .sp-val{color:var(--text1)}
+[data-theme="light"] .sp-sub{color:var(--text2)}
+[data-theme="light"] .sp-bar{background:var(--border)}
+[data-theme="light"] .mp-post{
+  background:var(--surface);border:1px solid var(--border);
+}
+[data-theme="light"] .mp-text{color:var(--text2)}
+[data-theme="light"] .mp-col-head{border-bottom:1px solid var(--border)}
+[data-theme="light"] .mp-col-head.danger{color:#991B1B}
+[data-theme="light"] .mp-col-head.safe{color:#166534}
+[data-theme="light"] .mp-badge.dev{
+  background:#FEE2E2;color:#991B1B;border-color:#FECACA;
+}
+[data-theme="light"] .mp-badge.ok{
+  background:#DCFCE7;color:#166534;border-color:#BBF7D0;
+}
+
+/* misinfo panel */
+.misinfo-panel{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.mp-col-head{font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.07)}
+.mp-col-head.danger{color:#FCA5A5}
+.mp-col-head.safe{color:#86EFAC}
+.mp-post{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:8px;
+}
+.mp-text{color:rgba(255,255,255,.55)}
+.mp-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:600;padding:2px 7px;border-radius:100px;align-self:flex-start}
+.mp-badge.dev{background:rgba(239,68,68,.12);color:#FCA5A5;border:1px solid rgba(239,68,68,.2)}
+.mp-badge.ok{background:rgba(34,197,94,.1);color:#86EFAC;border:1px solid rgba(34,197,94,.2)}
+
+/* in-demo light overrides */
+.dash-main .cn-outputs--demo .cn-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+
+.sla-dot--amber{background:#F59E0B}
+.sla-dot--green{background:#22C55E}
+
+
+/* Light mode — product demo */
+[data-theme="light"] #product.product-experience{
+  background:var(--bg);
+}
+[data-theme="light"] #product.product-experience::before{
+  background:radial-gradient(ellipse 70% 60% at 50% 40%, rgba(27,79,216,.07) 0%, transparent 72%);
+}
+[data-theme="light"] #product .experience-scroll-hint{color:var(--text3)}
+[data-theme="light"] #product .experience-scroll-hint::after{background:var(--border2)}
+[data-theme="light"] #product .experience-dot{background:rgba(0,0,0,.16)}
+[data-theme="light"] #product .experience-dot.is-active{background:var(--blue)}
+[data-theme="light"] #product .experience-dot:hover{background:rgba(0,113,227,.55)}
+[data-theme="light"] #product .experience-scene-chips .dash-nav-item{
+  background:rgba(0,0,0,.05);color:var(--text2);
+}
+[data-theme="light"] #product .experience-scene-chips .dash-nav-item.active{
+  background:var(--blue);color:#fff;
+}
+
+/* ── DEMO SCENE DOTS ─────────────────────────────────────────────── */
+.experience-dots{
+  display:flex;gap:8px;justify-content:center;align-items:center;
+  padding:6px 0 2px;
+}
+.experience-dot{
+  width:6px;height:6px;border-radius:3px;
+  background:var(--border2);border:none;padding:0;cursor:pointer;flex-shrink:0;
+  transition:background .35s var(--ease-out),width .35s var(--ease-out);
+}
+.experience-dot:hover{background:var(--blue2)}
+.experience-dot.is-active{
+  background:var(--blue);width:22px;
+}
+[data-theme="dark"] .experience-dot{background:rgba(255,255,255,.22)}
+[data-theme="dark"] .experience-dot.is-active{background:#60A5FA}
+
+/* ── REDUCED MOTION ──────────────────────────────────────────────── */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;scroll-snap-type:none}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .cw-deploy-fill{width:83%}
+  .rw-sla-fill{width:72%}
+}
+@media(prefers-reduced-motion:reduce) and (min-width:961px){
+  .product-experience .experience-scroll-track{display:block;height:auto;padding-bottom:var(--space-4)}
+  .product-experience .experience-pin{
+    position:relative;min-height:auto;
+    padding:calc(var(--nav-h) + var(--space-4)) var(--section-x) var(--space-4);
+  }
+  .product-experience .experience-scroll-hint,
+  .product-experience .experience-frame-cap{display:none}
+  .product-experience .experience-viewport{
+    position:relative;height:auto;min-height:auto;
+    display:flex;flex-direction:column;gap:2.5rem;
+  }
+  .product-experience .experience-frame{
+    position:relative;opacity:1;visibility:visible;
+    transform:none;pointer-events:auto;
+  }
+  .product-experience .experience-frame .dash-main{position:relative}
+  .product-experience .scene-intro{display:block}
+  .product-experience .dash-mockup--immersive{
+    height:auto;min-height:0;
+  }
+}
+
+.experience-scene-chips{display:none}
+.mobile-demo-nav{display:none}
+
+@media(max-width:960px){
+  :root{
+    --nav-h:calc(64px + env(safe-area-inset-top, 0px));
+    --section-x:max(1.125rem, env(safe-area-inset-left, 0px));
+    --section-pad-y:1.35rem;
+    --space-7:1.75rem;
+    --space-8:1.5rem;
+    --section-header-mb:1.15rem;
+    --content-stack-gap:.85rem;
+  }
+
+  /* Product demo — dedicated mobile carousel (one scene per frame, swipeable) */
+  .experience-pin{
+    min-height:0;align-items:stretch;height:auto;
+    padding:calc(var(--nav-h) + .55rem) max(1rem, env(safe-area-inset-right, 0px)) 1.25rem max(1rem, env(safe-area-inset-left, 0px));
+  }
+  .experience-scroll-track{height:auto;padding-bottom:1rem}
+  #product.product-experience{
+    height:auto;min-height:0;max-height:none;overflow:visible;
+  }
+  .experience-stage{gap:.55rem;width:100%}
+  .experience-scroll-hint,.experience-frame-cap{display:none}
+  .experience-scene-chips{
+    display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+    gap:6px;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding:2px 2px 2px;scroll-snap-type:x mandatory;
+  }
+  .experience-scene-chips::-webkit-scrollbar{display:none}
+  .experience-scene-chips .dash-nav-item{
+    flex:0 0 auto;margin:0;border-left:none;border-radius:999px;
+    padding:7px 11px;white-space:nowrap;min-height:34px;gap:6px;
+    background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);
+    scroll-snap-align:center;font-size:12px;
+  }
+  .experience-scene-chips .dash-nav-item i{font-size:14px;opacity:.9}
+  [data-theme="light"] .experience-scene-chips .dash-nav-item{
+    background:rgba(0,0,0,.05);color:var(--text2);
+  }
+  .experience-scene-chips .dash-nav-item.active{
+    background:rgba(27,79,216,.9);color:#fff;border-left-color:transparent;
+  }
+  [data-theme="light"] .experience-scene-chips .dash-nav-item.active{
+    background:var(--blue);color:#fff;
+  }
+  .experience-scene-chips .dash-nav-step{display:none}
+
+  .mobile-demo-nav{
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    width:100%;padding:0 2px;
+  }
+  .mobile-demo-btn{
+    flex:0 0 auto;width:44px;height:44px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.06);color:rgba(255,255,255,.9);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:20px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:opacity .2s ease, background .2s ease;
+  }
+  .mobile-demo-btn:disabled{opacity:.28;cursor:default}
+  .mobile-demo-btn:not(:disabled):active{background:rgba(27,79,216,.35)}
+  [data-theme="light"] .mobile-demo-btn{
+    border-color:var(--border);background:var(--surface);color:var(--text1);
+  }
+  .mobile-demo-meta{
+    flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;gap:2px;
+  }
+  .mobile-demo-step{
+    font-size:13px;font-weight:650;letter-spacing:.04em;color:rgba(255,255,255,.88);
+    font-variant-numeric:tabular-nums;
+  }
+  [data-theme="light"] .mobile-demo-step{color:var(--text1)}
+  .mobile-demo-hint{
+    font-size:11px;color:rgba(255,255,255,.42);letter-spacing:.02em;
+  }
+  [data-theme="light"] .mobile-demo-hint{color:var(--text3)}
+
+  .experience-arrow{display:none}
+  .dash-mockup-wrap{padding-inline:0}
+
+  .dash-mockup--immersive{
+    /* svh stays stable when the mobile URL bar shows/hides — dvh was causing scroll jumps */
+    height:min(52svh, 400px);
+    min-height:280px;max-height:400px;
+    border-radius:16px;
+    touch-action:pan-y;
+    user-select:none;-webkit-user-select:none;
+  }
+  .dash-body{display:flex;flex-direction:column;grid-template-columns:1fr;min-height:0;flex:1}
+  .dash-sidebar{display:none !important}
+  .dash-bar{padding:8px 10px;min-height:36px}
+  .dash-scene-label{display:inline-block;font-size:11px}
+  .dash-url,.live-badge{display:none}
+  .experience-viewport{isolation:isolate}
+  .experience-frame{
+    transform:translateX(18px);
+    transition:opacity .45s var(--ease-spring),transform .45s var(--ease-spring),visibility .45s;
+  }
+  .experience-frame.is-active{transform:translateX(0)}
+  .experience-frame.is-exit-left{transform:translateX(-18px)}
+  .experience-frame.is-exit-right{transform:translateX(18px)}
+  .experience-frame .dash-main{
+    padding:10px 12px !important;
+    overflow:hidden !important;
+  }
+  .scene-intro{
+    margin-bottom:8px;padding-bottom:6px;
+  }
+  .scene-intro-eyebrow{font-size:9px;letter-spacing:.1em}
+  .scene-intro-title{font-size:13px;line-height:1.3;margin:0}
+
+  /* Compact each scene so it fits the frame */
+  .pd-greeting,.pd-period,.pd-feeds,.pd-mini-row{display:none !important}
+  .pd-tabs .pd-tab:not(.active){display:none}
+  .platform-dash{gap:10px;justify-content:flex-start}
+  .pd-head{margin:0}
+  .pd-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pd-kpi{padding:10px 11px;border-radius:12px}
+  .pd-kpi-label{font-size:9px}
+  .pd-kpi-val{font-size:22px;line-height:1.1}
+  .pd-kpi-delta{font-size:10px}
+
+  .pi-toolbar{margin-bottom:8px}
+  .pi-filters,.pi-search{display:none !important}
+  .pi-perspective span:not(.active){display:none}
+  .pi-perspective{margin:0}
+  .pi-grid{grid-template-columns:1fr !important;gap:8px}
+  .pi-card:nth-child(n+3){display:none !important}
+  .pi-card{padding:10px 11px}
+  .pi-title{font-size:12px;line-height:1.3}
+  .pi-desc{font-size:10px;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+  .pi-metrics{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px}
+  .pi-metric:nth-child(n+4){display:none !important}
+  .pi-foot{display:none !important}
+  .pi-tags .pi-tag:nth-child(n+3){display:none}
+
+  .rw-hero{padding:10px 12px;margin-bottom:8px}
+  .rw-issue-title{font-size:14px}
+  .rw-countdown-val{font-size:24px}
+  .rw-grid{grid-template-columns:1fr !important;gap:8px}
+  .rw-grid .rw-block:nth-child(2),
+  .rw-assets,.rw-queue{display:none !important}
+  .rw-step:nth-child(n+4){display:none}
+  .rw-step{padding:7px 0}
+  .rw-step-name{font-size:12px}
+
+  .src-focus{padding:10px 12px}
+  .src-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .src-channels{grid-template-columns:1fr !important;gap:8px}
+  .src-channel:nth-child(n+3){display:none !important}
+  .src-drivers,.src-driver-list{display:none !important}
+
+  .dash-section-title{display:none}
+  .misinfo-panel{grid-template-columns:1fr 1fr !important;gap:8px}
+  .misinfo-panel > div > .mp-post:nth-child(n+3){display:none !important}
+  .mp-text{font-size:11px;line-height:1.35;-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+  .sot-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sot-stat:nth-child(n+3){display:none !important}
+  .sot-stat{padding:8px}
+
+  .cw-grid{grid-template-columns:1fr !important;gap:8px}
+  .cw-alert{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}
+  .cw-alert-actions{width:100%}
+  .cw-btn{flex:1;text-align:center;justify-content:center;display:inline-flex;align-items:center;gap:4px;font-size:12px}
+  .cw-btn.ghost{display:none}
+  .cw-grid > .cw-panel:last-child{display:none !important}
+  .cw-channel:nth-child(n+3){display:none !important}
+  .cw-ch-format,.cw-ch-status{display:none}
+  .cw-ch-preview{font-size:11px;-webkit-line-clamp:1;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+  .cw-deploy{margin-top:8px;padding:10px 12px}
+  .cw-deploy-channels{display:none}
+
+  .experience-dots{padding:6px 0 0;gap:10px}
+  .experience-dot{width:9px;height:9px}
+  .experience-dot.is-active{width:22px}
+  .dash-main .cn-outputs{grid-template-columns:1fr}
+
+}
+
+@media(max-width:800px){
+  .misinfo-panel{grid-template-columns:1fr}
+  .src-channels{grid-template-columns:1fr}
+  .src-kpis{grid-template-columns:repeat(2,1fr)}
+  .pd-kpis{grid-template-columns:repeat(2,1fr)}
+  .pd-feeds{grid-template-columns:1fr}
+  .pd-mini-row{grid-template-columns:1fr}
+  .pi-grid{grid-template-columns:1fr}
+  .pi-filters{display:none}
+  .rw-grid{grid-template-columns:1fr}
+  .rw-asset-grid{grid-template-columns:repeat(2,1fr)}
+  .rw-countdown-val{font-size:28px}
+  .rw-queue{flex-direction:column}
+  .cw-ch-format,.cw-ch-status{display:none}
+  .pd-head{align-items:stretch}
+  .pd-tabs{width:100%;overflow-x:auto}
+}
+
+@media(max-width:960px) and (max-height:740px){
+  .dash-mockup--immersive{
+    height:min(48svh, 360px);
+    min-height:260px;max-height:360px;
+  }
+  .scene-intro-title{font-size:12px}
+  .pi-card:nth-child(n+2){display:none !important}
+  .pd-kpi:nth-child(n+3){display:none !important}
+  .pd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rw-step:nth-child(n+3){display:none}
+  .sot-summary{display:none !important}
+  .cw-deploy{display:none !important}
+}
+
+</style>
+<style>.demo-page-bar{display:none!important}.brand-logo{display:none!important}</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<div class="demo-page">
+  <header class="demo-page-bar">
+    <div class="demo-page-title">Clariona product demo</div>
+    <a href="index.html">← Back to site</a>
+  </header>
+  <main class="demo-page-main">
+<!-- ── PRODUCT EXPERIENCE ─────────────────────────────────────────── -->
+<section id="product" class="product-experience">
+  <div class="experience-scroll-track" id="experienceTrack">
+    <div class="experience-pin" id="experiencePin">
+      <div class="experience-stage">
+        <div class="experience-scroll-hint" id="experienceHint" hidden>Auto-playing</div>
+
+        <nav class="experience-scene-chips" id="experienceSceneChips" aria-label="Demo scenes">
+          <button type="button" class="dash-nav-item active" data-nav="dashboard" data-step="0" data-label="Dashboard"><span class="dash-nav-step">01</span><i class="ti ti-layout-dashboard"></i><span class="chip-label">Dashboard</span></button>
+          <button type="button" class="dash-nav-item" data-nav="issues" data-step="1" data-label="Issues"><span class="dash-nav-step">02</span><i class="ti ti-alert-triangle"></i><span class="chip-label">Issues</span></button>
+          <button type="button" class="dash-nav-item" data-nav="alerts" data-step="2" data-label="Alerts"><span class="dash-nav-step">03</span><i class="ti ti-bell"></i><span class="chip-label">Alerts</span></button>
+          <button type="button" class="dash-nav-item" data-nav="sources" data-step="3" data-label="Sources"><span class="dash-nav-step">04</span><i class="ti ti-antenna"></i><span class="chip-label">Sources</span></button>
+          <button type="button" class="dash-nav-item" data-nav="sot" data-step="4" data-label="Source of Truth"><span class="dash-nav-step">05</span><i class="ti ti-files"></i><span class="chip-label">Truth</span></button>
+          <button type="button" class="dash-nav-item" data-nav="communication" data-step="5" data-label="Communication"><span class="dash-nav-step">06</span><i class="ti ti-messages"></i><span class="chip-label">Comms</span></button>
+        </nav>
+
+        <div class="mobile-demo-nav" id="mobileDemoNav" aria-label="Demo navigation">
+          <button type="button" class="mobile-demo-btn" id="demoPrev" aria-label="Previous screen"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+          <div class="mobile-demo-meta">
+            <span class="mobile-demo-step" id="demoStepLabel">1 / 6</span>
+            <span class="mobile-demo-hint">Auto-playing</span>
+          </div>
+          <button type="button" class="mobile-demo-btn" id="demoNext" aria-label="Next screen"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="dash-mockup-wrap">
+          <button type="button" class="experience-arrow experience-arrow--prev" id="demoPrevDesktop" data-demo-dir="prev" aria-label="Previous screen"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+          <button type="button" class="experience-arrow experience-arrow--next" id="demoNextDesktop" data-demo-dir="next" aria-label="Next screen"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+        <div class="dash-mockup dash-mockup--immersive" id="experienceMockup">
+          <div class="dash-bar">
+            <div class="dash-dots"><div class="dd r"></div><div class="dd y"></div><div class="dd g"></div></div>
+            <span class="dash-scene-label" id="experienceSceneLabel">01 · Dashboard</span>
+            <div class="dash-url" id="experienceUrl">app.clariona.io/dashboard</div>
+            <div class="live-badge"><span class="live-dot"></span>Live</div>
+          </div>
+          <div class="dash-body">
+            <div class="dash-sidebar" id="experienceSidebar">
+              <div class="dash-logo"><div class="dash-logo-mark"><img class="brand-logo brand-logo--light" src="icon.png?v=4" width="24" height="24" alt="" decoding="async"><img class="brand-logo brand-logo--dark" src="icon-dark.png?v=4" width="24" height="24" alt="" decoding="async"></div><span class="dash-logo-name">Clariona</span></div>
+              <div class="dash-nav-item active" data-nav="dashboard" data-step="0" data-label="Dashboard"><span class="dash-nav-step">01</span><i class="ti ti-layout-dashboard"></i>Dashboard</div>
+              <div class="dash-nav-item" data-nav="issues" data-step="1" data-label="Issues"><span class="dash-nav-step">02</span><i class="ti ti-alert-triangle"></i>Issues</div>
+              <div class="dash-nav-item" data-nav="alerts" data-step="2" data-label="Alerts"><span class="dash-nav-step">03</span><i class="ti ti-bell"></i>Alerts</div>
+              <div class="dash-nav-item" data-nav="sources" data-step="3" data-label="Sources"><span class="dash-nav-step">04</span><i class="ti ti-antenna"></i>Sources</div>
+              <div class="dash-nav-item" data-nav="sot" data-step="4" data-label="Source of Truth"><span class="dash-nav-step">05</span><i class="ti ti-files"></i>Source of Truth</div>
+              <div class="dash-nav-item" data-nav="communication" data-step="5" data-label="Communication"><span class="dash-nav-step">06</span><i class="ti ti-messages"></i>Communication</div>
+              <div class="dash-sidebar-foot">
+                <div class="dash-tenant-badge">
+                  <i class="ti ti-lock"></i>
+                  <span>Executive office · isolated tenant</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="experience-viewport" id="experienceViewport">
+
+              <!-- 01 Dashboard -->
+              <div class="experience-frame is-active" data-scene="0" data-url="app.clariona.io/dashboard" data-nav="dashboard">
+                <div class="dash-main">
+                  <div class="scene-intro">
+                    <span class="scene-intro-eyebrow">Executive overview</span>
+                    <h3 class="scene-intro-title">What needs attention now.</h3>
+                  </div>
+                  <div class="scene-body">
+                    <div class="platform-dash">
+                      <div class="pd-greeting">Executive briefing</div>
+                      <div class="pd-head">
+                        <div class="pd-tabs">
+                          <span class="pd-tab active">National Governance</span>
+                          <span class="pd-tab">Sources</span>
+                        </div>
+                        <div class="pd-period"><i class="ti ti-calendar"></i> Last 24 hour</div>
+                      </div>
+                      <div class="pd-kpis">
+                        <div class="pd-kpi kpi-green">
+                          <div class="pd-kpi-label">Total Issues</div>
+                          <div class="pd-kpi-val demo-num">14</div>
+                          <span class="pd-kpi-delta down"><i class="ti ti-arrow-down"></i> 18.2%</span>
+                        </div>
+                        <div class="pd-kpi kpi-green">
+                          <div class="pd-kpi-label">High Severity Alerts</div>
+                          <div class="pd-kpi-val demo-num">3</div>
+                          <span class="pd-kpi-delta down"><i class="ti ti-arrow-down"></i> 40.0%</span>
+                        </div>
+                        <div class="pd-kpi kpi-blue">
+                          <div class="pd-kpi-label">Sentiment Score</div>
+                          <div class="pd-kpi-val demo-num">−0.61</div>
+                          <span class="pd-kpi-delta down"><i class="ti ti-arrow-down"></i> 12.4%</span>
+                        </div>
+                        <div class="pd-kpi kpi-red">
+                          <div class="pd-kpi-label">Total Mentions</div>
+                          <div class="pd-kpi-val demo-num">61.2K</div>
+                          <span class="pd-kpi-delta down"><i class="ti ti-arrow-down"></i> 29.5%</span>
+                        </div>
+                      </div>
+                      <div class="pd-feeds">
+                        <div class="pd-feed-col">
+                          <div class="pd-feed-title">Top Social Posts</div>
+                          <div class="pd-feed-card">
+                            <div class="pd-feed-card-head">
+                              <div class="pd-feed-title-text">Central bank rate hike narrative at 3× velocity</div>
+                            </div>
+                            <div class="pd-feed-snippet">Fiscal policy concerns amplified across X and Telegram.</div>
+                            <div class="pd-feed-tags">
+                              <span class="pd-tag social">Social</span>
+                              <span class="pd-tag">X</span>
+                              <span class="pd-tag neg">Negative</span>
+                              <span class="pd-tag">Engagement 1.8K</span>
+                              <span class="pd-tag time">13 hours ago</span>
+                            </div>
+                          </div>
+                          <div class="pd-feed-card">
+                            <div class="pd-feed-card-head">
+                              <div class="pd-feed-title-text">Border security clip resurfacing on TikTok</div>
+                            </div>
+                            <div class="pd-feed-snippet">Unverified footage reshared with misleading captions.</div>
+                            <div class="pd-feed-tags">
+                              <span class="pd-tag social">Social</span>
+                              <span class="pd-tag">TikTok</span>
+                              <span class="pd-tag neg">Negative</span>
+                              <span class="pd-tag">Engagement 940</span>
+                              <span class="pd-tag time">16 hours ago</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="pd-feed-col">
+                          <div class="pd-feed-title">Top Newspaper Headlines</div>
+                          <div class="pd-feed-card">
+                            <div class="pd-feed-card-head">
+                              <div class="pd-feed-title-text">Senate recalls members from recess over rising insecurity</div>
+                            </div>
+                            <div class="pd-feed-snippet">Senate recalls members for emergency session on rising insecurity.</div>
+                            <div class="pd-feed-tags">
+                              <span class="pd-tag disc">Discovery</span>
+                              <span class="pd-tag">National Herald</span>
+                              <span class="pd-tag time">10 hours ago</span>
+                            </div>
+                          </div>
+                          <div class="pd-feed-card">
+                            <div class="pd-feed-card-head">
+                              <div class="pd-feed-title-text">Central bank reaffirms benchmark rate after policy meeting</div>
+                            </div>
+                            <div class="pd-feed-snippet">Central bank holds rate at 4.25%, dismisses devaluation reports.</div>
+                            <div class="pd-feed-tags">
+                              <span class="pd-tag disc">Discovery</span>
+                              <span class="pd-tag">National Tribune</span>
+                              <span class="pd-tag time">8 hours ago</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="pd-mini-row">
+                        <div class="pd-mini">
+                          <div class="pd-mini-label">Public Resonance</div>
+                          <div class="pd-mini-bars">
+                            <div class="pd-mini-bar" style="height:35%"></div>
+                            <div class="pd-mini-bar"></div>
+                            <div class="pd-mini-bar"></div>
+                            <div class="pd-mini-bar"></div>
+                            <div class="pd-mini-bar" style="height:60%"></div>
+                          </div>
+                        </div>
+                        <div class="pd-mini">
+                          <div class="pd-mini-label">Region Wise</div>
+                          <div class="pd-region-dots">
+                            <div class="pd-region-dot hot"></div>
+                            <div class="pd-region-dot warm"></div>
+                            <div class="pd-region-dot cool"></div>
+                            <div class="pd-region-dot"></div>
+                            <div class="pd-region-dot hot"></div>
+                            <div class="pd-region-dot warm"></div>
+                            <div class="pd-region-dot"></div>
+                            <div class="pd-region-dot cool"></div>
+                          </div>
+                        </div>
+                        <div class="pd-mini">
+                          <div class="pd-mini-label">Sentiment Overview</div>
+                          <div class="pd-sentiment-row">
+                            <div class="pd-sent-seg neg"></div>
+                            <div class="pd-sent-seg pos"></div>
+                            <div class="pd-sent-seg neu"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 02 Issues -->
+              <div class="experience-frame" data-scene="1" data-url="app.clariona.io/issues" data-nav="issues">
+                <div class="dash-main">
+                  <div class="scene-intro">
+                    <span class="scene-intro-eyebrow">Early detection</span>
+                    <h3 class="scene-intro-title">Know what to act on first.</h3>
+                  </div>
+                  <div class="scene-body">
+                    <div class="platform-issues">
+                      <div class="pi-toolbar">
+                        <div class="pi-perspective">
+                          <span class="active">Public Sentiment Perspective</span>
+                          <span>Institutional Perspective</span>
+                        </div>
+                        <div class="pi-filters">
+                          <span class="pi-filter"><i class="ti ti-search"></i> Search issues</span>
+                          <span class="pi-filter"><i class="ti ti-calendar"></i> Last 24 hour</span>
+                          <span class="pi-filter">Severity <i class="ti ti-chevron-down"></i></span>
+                          <span class="pi-filter">Sort <i class="ti ti-arrows-sort"></i></span>
+                        </div>
+                      </div>
+                      <div class="pi-grid">
+                        <div class="pi-card">
+                          <div class="pi-tags">
+                            <span class="pi-tag crit">Critical</span>
+                            <span class="pi-tag scope">Executive Office</span>
+                            <span class="pi-tag pub">Public</span>
+                            <span class="pi-tag topic">Economy</span>
+                          </div>
+                          <div class="pi-title">Central bank rate narrative at 3× velocity</div>
+                          <div class="pi-desc">Amplified on X and Telegram. Velocity spike 47 min ago.</div>
+                          <div class="pi-metrics">
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-gauge"></i> Priority</div>
+                              <div class="pi-metric-val hot demo-num">94.0</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-mood-smile"></i> Sentiment</div>
+                              <div class="pi-metric-val neg demo-num">−0.61</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-trending-up"></i> Velocity</div>
+                              <div class="pi-metric-val demo-num">3.12</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-message"></i> Mentions</div>
+                              <div class="pi-metric-val demo-num">847</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-flame"></i> Emotion</div>
+                              <div class="pi-metric-val">Anger</div>
+                            </div>
+                          </div>
+                          <div class="pi-foot">
+                            <span><i class="ti ti-clock"></i> Updated 14 hours ago</span>
+                            <span><i class="ti ti-calendar"></i> Created 2 days ago</span>
+                          </div>
+                        </div>
+                        <div class="pi-card">
+                          <div class="pi-tags">
+                            <span class="pi-tag high">High</span>
+                            <span class="pi-tag scope">National Security</span>
+                            <span class="pi-tag pub">Public</span>
+                            <span class="pi-tag topic">Security</span>
+                          </div>
+                          <div class="pi-title">Border misinformation gaining traction on X</div>
+                          <div class="pi-desc">Unverified troop claims. 412 mentions, sources contradict.</div>
+                          <div class="pi-metrics">
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-gauge"></i> Priority</div>
+                              <div class="pi-metric-val demo-num">78.0</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-mood-smile"></i> Sentiment</div>
+                              <div class="pi-metric-val neg demo-num">−0.44</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-trending-up"></i> Velocity</div>
+                              <div class="pi-metric-val demo-num">1.84</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-message"></i> Mentions</div>
+                              <div class="pi-metric-val demo-num">412</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-flame"></i> Emotion</div>
+                              <div class="pi-metric-val">Fear</div>
+                            </div>
+                          </div>
+                          <div class="pi-foot">
+                            <span><i class="ti ti-clock"></i> Updated 11 hours ago</span>
+                            <span><i class="ti ti-calendar"></i> Created 3 days ago</span>
+                          </div>
+                        </div>
+                        <div class="pi-card">
+                          <div class="pi-tags">
+                            <span class="pi-tag high">High</span>
+                            <span class="pi-tag scope">Min. of Finance</span>
+                            <span class="pi-tag pub">Public</span>
+                            <span class="pi-tag topic">Economy</span>
+                          </div>
+                          <div class="pi-title">Fuel subsidy claims resurfacing on Facebook</div>
+                          <div class="pi-desc">Old removal narrative recirculating with edited figures across public groups.</div>
+                          <div class="pi-metrics">
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-gauge"></i> Priority</div>
+                              <div class="pi-metric-val demo-num">71.0</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-mood-smile"></i> Sentiment</div>
+                              <div class="pi-metric-val neg demo-num">−0.38</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-trending-up"></i> Velocity</div>
+                              <div class="pi-metric-val demo-num">1.46</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-message"></i> Mentions</div>
+                              <div class="pi-metric-val demo-num">329</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-flame"></i> Emotion</div>
+                              <div class="pi-metric-val">Distrust</div>
+                            </div>
+                          </div>
+                          <div class="pi-foot">
+                            <span><i class="ti ti-clock"></i> Updated 6 hours ago</span>
+                            <span><i class="ti ti-calendar"></i> Created 1 day ago</span>
+                          </div>
+                        </div>
+                        <div class="pi-card">
+                          <div class="pi-tags">
+                            <span class="pi-tag med">Medium</span>
+                            <span class="pi-tag scope">Min. of Works</span>
+                            <span class="pi-tag pub">Public</span>
+                            <span class="pi-tag topic">Infrastructure</span>
+                          </div>
+                          <div class="pi-title">Questions on Q1 road contract spending</div>
+                          <div class="pi-desc">Commentary on disbursement timelines building across local news and YouTube.</div>
+                          <div class="pi-metrics">
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-gauge"></i> Priority</div>
+                              <div class="pi-metric-val demo-num">58.0</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-mood-smile"></i> Sentiment</div>
+                              <div class="pi-metric-val neg demo-num">−0.21</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-trending-up"></i> Velocity</div>
+                              <div class="pi-metric-val demo-num">0.93</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-message"></i> Mentions</div>
+                              <div class="pi-metric-val demo-num">196</div>
+                            </div>
+                            <div class="pi-metric">
+                              <div class="pi-metric-label"><i class="ti ti-flame"></i> Emotion</div>
+                              <div class="pi-metric-val">Concern</div>
+                            </div>
+                          </div>
+                          <div class="pi-foot">
+                            <span><i class="ti ti-clock"></i> Updated 9 hours ago</span>
+                            <span><i class="ti ti-calendar"></i> Created 2 days ago</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 03 Alerts -->
+              <div class="experience-frame" data-scene="2" data-url="app.clariona.io/alerts" data-nav="alerts">
+                <div class="dash-main">
+                  <div class="scene-intro">
+                    <span class="scene-intro-eyebrow">Response windows</span>
+                    <h3 class="scene-intro-title">Never miss a response deadline.</h3>
+                  </div>
+                  <div class="scene-body">
+                    <div class="response-workspace">
+                      <div class="rw-hero">
+                        <div class="rw-hero-top">
+                          <div>
+                            <span class="rw-issue-tag">Critical response</span>
+                            <h4 class="rw-issue-title">Central Bank Rate Narrative</h4>
+                          </div>
+                          <div class="rw-countdown">
+                            <span class="rw-countdown-val demo-num">28</span>
+                            <span class="rw-countdown-unit">min remaining</span>
+                          </div>
+                        </div>
+                        <div class="rw-sla-bar"><div class="rw-sla-fill"></div></div>
+                        <div class="rw-sla-meta">
+                          <span>SLA window · <strong class="demo-num">90 min</strong></span>
+                          <span><strong class="demo-num rw-sla-pct">72%</strong> elapsed</span>
+                        </div>
+                      </div>
+
+                      <div class="rw-grid">
+                        <div class="rw-block">
+                          <div class="rw-block-title">Response workflow</div>
+                          <div class="rw-workflow">
+                            <div class="rw-step done">
+                              <div class="rw-step-dot"><i class="ti ti-check" style="font-size:10px"></i></div>
+                              <span class="rw-step-name">Triage &amp; escalate</span>
+                              <span class="rw-step-status">Done</span>
+                            </div>
+                            <div class="rw-step done">
+                              <div class="rw-step-dot"><i class="ti ti-check" style="font-size:10px"></i></div>
+                              <span class="rw-step-name">Assign response teams</span>
+                              <span class="rw-step-status">Done</span>
+                            </div>
+                            <div class="rw-step active">
+                              <div class="rw-step-dot">3</div>
+                              <span class="rw-step-name">Generate assets</span>
+                              <span class="rw-step-status">In progress</span>
+                            </div>
+                            <div class="rw-step pending">
+                              <div class="rw-step-dot">4</div>
+                              <span class="rw-step-name">Executive review</span>
+                              <span class="rw-step-status">Queued</span>
+                            </div>
+                            <div class="rw-step pending">
+                              <div class="rw-step-dot">5</div>
+                              <span class="rw-step-name">Publish response</span>
+                              <span class="rw-step-status">Queued</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="rw-block">
+                          <div class="rw-block-title">Assigned tasks</div>
+                          <div class="rw-tasks">
+                            <div class="rw-task">
+                              <div class="rw-avatar a1">AD</div>
+                              <div class="rw-task-body">
+                                <div class="rw-task-title">Draft press statement</div>
+                                <div class="rw-task-meta">Policy Comms · rate narrative</div>
+                              </div>
+                              <span class="rw-task-due urgent demo-num">12m</span>
+                            </div>
+                            <div class="rw-task">
+                              <div class="rw-avatar a2">EK</div>
+                              <div class="rw-task-body">
+                                <div class="rw-task-title">Verify talking points</div>
+                                <div class="rw-task-meta">Economic Desk · Ground truth</div>
+                              </div>
+                              <span class="rw-task-due demo-num">18m</span>
+                            </div>
+                            <div class="rw-task">
+                              <div class="rw-avatar a3">MO</div>
+                              <div class="rw-task-body">
+                                <div class="rw-task-title">Social response pack</div>
+                                <div class="rw-task-meta">Digital Team · X &amp; IG drafts</div>
+                              </div>
+                              <span class="rw-task-due demo-num">24m</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="rw-block rw-assets">
+                        <div class="rw-block-title row">
+                          <span>Generating response assets</span>
+                          <span class="demo-num rw-assets-count">2 / 4 ready</span>
+                        </div>
+                        <div class="rw-asset-grid">
+                          <div class="rw-asset ready">
+                            <span class="rw-asset-badge">Ready</span>
+                            <span class="rw-asset-label">Infographic</span>
+                            <div class="rw-asset-vis">
+                              <div class="rw-bar-mini"></div>
+                              <div class="rw-bar-mini"></div>
+                              <div class="rw-bar-mini"></div>
+                            </div>
+                          </div>
+                          <div class="rw-asset ready">
+                            <span class="rw-asset-badge">Ready</span>
+                            <span class="rw-asset-label">Fact chart</span>
+                            <svg class="rw-sparkline" viewBox="0 0 80 28" preserveAspectRatio="none">
+                              <polyline fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                points="0,22 12,18 24,20 36,12 48,14 60,8 72,10 80,6"/>
+                            </svg>
+                          </div>
+                          <div class="rw-asset generating">
+                            <span class="rw-asset-badge">Generating</span>
+                            <span class="rw-asset-label">Briefing deck</span>
+                            <div class="rw-slide-lines"><span></span><span></span><span></span></div>
+                          </div>
+                          <div class="rw-asset pending">
+                            <span class="rw-asset-label">FAQ sheet</span>
+                            <div class="rw-faq-lines"><span></span><span></span><span></span></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="rw-queue">
+                        <div class="rw-queue-item">
+                          <span class="rw-queue-dot sla-dot--amber"></span>
+                          <span>Border narrative</span>
+                          <span class="demo-num">1h 14m</span>
+                        </div>
+                        <div class="rw-queue-item">
+                          <span class="rw-queue-dot sla-dot--green"></span>
+                          <span>Infrastructure report</span>
+                          <span class="demo-num">3h 40m</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 04 Sources -->
+              <div class="experience-frame" data-scene="3" data-url="app.clariona.io/sources" data-nav="sources">
+                <div class="dash-main">
+                  <div class="scene-intro">
+                    <span class="scene-intro-eyebrow">Signal intelligence</span>
+                    <h3 class="scene-intro-title">Risks across every signal layer.</h3>
+                  </div>
+                  <div class="scene-body">
+                    <div class="sources-workspace">
+                      <div class="src-focus">
+                        <span>Tracking <strong>Central Bank Rate Narrative</strong> · 4 layers live</span>
+                      </div>
+
+                      <div class="src-kpis">
+                        <div class="src-kpi">
+                          <span class="src-kpi-val demo-num">2.4M</span>
+                          <span class="src-kpi-label">Est. reach</span>
+                        </div>
+                        <div class="src-kpi">
+                          <span class="src-kpi-val demo-num">184k</span>
+                          <span class="src-kpi-label">Engagement</span>
+                        </div>
+                        <div class="src-kpi">
+                          <span class="src-kpi-val demo-num">3.2×</span>
+                          <span class="src-kpi-label">Velocity</span>
+                        </div>
+                        <div class="src-kpi">
+                          <span class="src-kpi-val demo-num">12</span>
+                          <span class="src-kpi-label">Active sources</span>
+                        </div>
+                      </div>
+
+                      <div class="src-channels">
+                        <div class="src-channel tv">
+                          <div class="src-ch-head">
+                            <div class="src-ch-icon"><i class="ti ti-device-tv"></i></div>
+                            <span class="src-ch-type">Television</span>
+                            <span class="src-ch-reach demo-num">840k</span>
+                          </div>
+                          <div class="src-ch-bar"><div class="src-ch-bar-fill" data-fill="41"></div></div>
+                        </div>
+                        <div class="src-channel print">
+                          <div class="src-ch-head">
+                            <div class="src-ch-icon"><i class="ti ti-news"></i></div>
+                            <span class="src-ch-type">Newspaper</span>
+                            <span class="src-ch-reach demo-num">620k</span>
+                          </div>
+                          <div class="src-ch-bar"><div class="src-ch-bar-fill" data-fill="24"></div></div>
+                        </div>
+                        <div class="src-channel online">
+                          <div class="src-ch-head">
+                            <div class="src-ch-icon"><i class="ti ti-world"></i></div>
+                            <span class="src-ch-type">Online</span>
+                            <span class="src-ch-reach demo-num">1.1M</span>
+                          </div>
+                          <div class="src-ch-bar"><div class="src-ch-bar-fill" data-fill="68"></div></div>
+                        </div>
+                        <div class="src-channel social">
+                          <div class="src-ch-head">
+                            <div class="src-ch-icon"><i class="ti ti-share"></i></div>
+                            <span class="src-ch-type">Social</span>
+                            <span class="src-ch-reach hot demo-num">2.4M</span>
+                          </div>
+                          <div class="src-ch-bar"><div class="src-ch-bar-fill" data-fill="92"></div></div>
+                        </div>
+                      </div>
+
+                      <div class="src-drivers">
+                        <div class="src-drivers-title">Top narrative drivers</div>
+                        <div class="src-driver">
+                          <span class="src-driver-icon x"><i class="ti ti-brand-x"></i></span>
+                          <div class="src-driver-body">
+                            <div class="src-driver-text">"Central bank devalued currency overnight" — viral thread</div>
+                            <div class="src-driver-meta">@finance_watch · 1.2K reposts</div>
+                          </div>
+                          <span class="src-driver-reach hot demo-num">680k</span>
+                        </div>
+                        <div class="src-driver">
+                          <span class="src-driver-icon tv"><i class="ti ti-device-tv"></i></span>
+                          <div class="src-driver-body">
+                            <div class="src-driver-text">Prime-time panel debates rate decision</div>
+                            <div class="src-driver-meta">National Broadcaster · 22 min segment</div>
+                          </div>
+                          <span class="src-driver-reach demo-num">410k</span>
+                        </div>
+                        <div class="src-driver">
+                          <span class="src-driver-icon online"><i class="ti ti-world"></i></span>
+                          <div class="src-driver-body">
+                            <div class="src-driver-text">Op-ed questioning monetary policy shared widely</div>
+                            <div class="src-driver-meta">National Tribune · 3.4K shares</div>
+                          </div>
+                          <span class="src-driver-reach demo-num">295k</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 05 Source of Truth -->
+              <div class="experience-frame" data-scene="4" data-url="app.clariona.io/source-of-truth" data-nav="sot">
+                <div class="dash-main">
+                  <div class="scene-intro">
+                    <span class="scene-intro-eyebrow">Narrative risk</span>
+                    <h3 class="scene-intro-title">Stop false claims before they spread.</h3>
+                  </div>
+                  <div class="scene-body">
+                    <div class="dash-section-title">Claim verification</div>
+                    <div class="misinfo-panel">
+                      <div>
+                        <div class="mp-col-head danger">Circulating claim</div>
+                        <div class="mp-post">
+                          <div class="mp-text">"Central bank secretly devalued currency by 40% overnight."</div>
+                          <span class="mp-badge dev">Deviation <span class="demo-num">0.91</span></span>
+                        </div>
+                        <div class="mp-post">
+                          <div class="mp-text">"Fuel subsidy payments continued 18 months after removal."</div>
+                          <span class="mp-badge dev">Deviation <span class="demo-num">0.84</span></span>
+                        </div>
+                        <div class="mp-post">
+                          <div class="mp-text">"Federal allocations to states were withheld this quarter."</div>
+                          <span class="mp-badge dev">Deviation <span class="demo-num">0.79</span></span>
+                        </div>
+                      </div>
+                      <div>
+                        <div class="mp-col-head safe">Ground truth matched</div>
+                        <div class="mp-post" style="border-color:rgba(34,197,94,.15)">
+                          <div class="mp-text">Central bank Q2 2026: benchmark rate maintained at 4.25%. No devaluation.</div>
+                          <span class="mp-badge ok">Verified</span>
+                        </div>
+                        <div class="mp-post" style="border-color:rgba(34,197,94,.15)">
+                          <div class="mp-text">National energy agency Q2 report: revenue receipts reconciled via treasury.</div>
+                          <span class="mp-badge ok">Verified</span>
+                        </div>
+                        <div class="mp-post" style="border-color:rgba(34,197,94,.15)">
+                          <div class="mp-text">Treasury June bulletin: full allocations disbursed to all regions.</div>
+                          <span class="mp-badge ok">Verified</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="sot-summary">
+                      <div class="sot-stat">
+                        <span class="sot-stat-val demo-num">3</span>
+                        <span class="sot-stat-label">Claims matched</span>
+                      </div>
+                      <div class="sot-stat">
+                        <span class="sot-stat-val demo-num">0.85</span>
+                        <span class="sot-stat-label">Avg. deviation</span>
+                      </div>
+                      <div class="sot-stat">
+                        <span class="sot-stat-val demo-num">12</span>
+                        <span class="sot-stat-label">Source documents</span>
+                      </div>
+                      <div class="sot-stat">
+                        <span class="sot-stat-val ok demo-num">&lt;2m</span>
+                        <span class="sot-stat-label">Time to verify</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 06 Communication -->
+              <div class="experience-frame" data-scene="5" data-url="app.clariona.io/communication" data-nav="communication">
+                <div class="dash-main">
+                  <div class="scene-intro">
+                    <span class="scene-intro-eyebrow">Response readiness</span>
+                    <h3 class="scene-intro-title">Publish across every channel at once.</h3>
+                  </div>
+                  <div class="scene-body">
+                    <div class="comm-workspace">
+                      <div class="cw-alert">
+                        <div class="cw-alert-left">
+                          <span class="cw-alert-eyebrow">Responding to alert</span>
+                          <div class="cw-alert-title">Central bank rate narrative · #2847</div>
+                          <div class="cw-alert-meta">
+                            <span class="cw-meta-pill crit">Critical</span>
+                            <span class="cw-meta-pill sla">28 min to SLA</span>
+                            <span>Alerts · Step 4 of 5</span>
+                          </div>
+                        </div>
+                        <div class="cw-alert-actions">
+                          <span class="cw-btn primary"><i class="ti ti-send"></i> Publish all · 6 channels</span>
+                          <span class="cw-btn ghost"><i class="ti ti-clock"></i> Schedule</span>
+                        </div>
+                      </div>
+
+                      <div class="cw-grid">
+                        <div class="cw-panel">
+                          <div class="cw-panel-head">
+                            <span class="cw-section-title">Cross-platform outputs</span>
+                            <span class="cw-panel-count">6 ready</span>
+                          </div>
+                          <div class="cw-channels">
+                            <div class="cw-channel on">
+                              <span class="cw-ch-check"><i class="ti ti-check"></i></span>
+                              <span class="cw-ch-icon x"><i class="ti ti-brand-x"></i></span>
+                              <div class="cw-ch-body">
+                                <div class="cw-ch-name">X · Thread</div>
+                                <div class="cw-ch-preview">Devaluation claims incorrect. Rate unchanged at 4.25%.</div>
+                              </div>
+                              <span class="cw-ch-format text">Text</span>
+                              <span class="cw-ch-status">Ready</span>
+                            </div>
+                            <div class="cw-channel on">
+                              <span class="cw-ch-check"><i class="ti ti-check"></i></span>
+                              <span class="cw-ch-icon doc"><i class="ti ti-file-text"></i></span>
+                              <div class="cw-ch-body">
+                                <div class="cw-ch-name">Press · Statement</div>
+                                <div class="cw-ch-preview">Ministry refutes exchange rate claims.</div>
+                              </div>
+                              <span class="cw-ch-format text">Text</span>
+                              <span class="cw-ch-status">Ready</span>
+                            </div>
+                            <div class="cw-channel on">
+                              <span class="cw-ch-check"><i class="ti ti-check"></i></span>
+                              <span class="cw-ch-icon ig"><i class="ti ti-photo"></i></span>
+                              <div class="cw-ch-body">
+                                <div class="cw-ch-name">Instagram · Infographic</div>
+                                <div class="cw-ch-preview">Rate Facts. What the board decided.</div>
+                              </div>
+                              <span class="cw-ch-format visual">Infographic</span>
+                              <span class="cw-ch-status">Ready</span>
+                            </div>
+                            <div class="cw-channel on">
+                              <span class="cw-ch-check"><i class="ti ti-check"></i></span>
+                              <span class="cw-ch-icon wa"><i class="ti ti-brand-whatsapp"></i></span>
+                              <div class="cw-ch-body">
+                                <div class="cw-ch-name">WhatsApp · Broadcast</div>
+                                <div class="cw-ch-preview">No devaluation. See verified policy statement.</div>
+                              </div>
+                              <span class="cw-ch-format text">Text</span>
+                              <span class="cw-ch-status">Ready</span>
+                            </div>
+                            <div class="cw-channel on">
+                              <span class="cw-ch-check"><i class="ti ti-check"></i></span>
+                              <span class="cw-ch-icon fb"><i class="ti ti-brand-facebook"></i></span>
+                              <div class="cw-ch-body">
+                                <div class="cw-ch-name">Facebook · Post</div>
+                                <div class="cw-ch-preview">Misleading policy claims circulating.</div>
+                              </div>
+                              <span class="cw-ch-format text">Text</span>
+                              <span class="cw-ch-status">Ready</span>
+                            </div>
+                            <div class="cw-channel on">
+                              <span class="cw-ch-check"><i class="ti ti-check"></i></span>
+                              <span class="cw-ch-icon li"><i class="ti ti-brand-linkedin"></i></span>
+                              <div class="cw-ch-body">
+                                <div class="cw-ch-name">LinkedIn · Article</div>
+                                <div class="cw-ch-preview">Benchmark unchanged at 4.25% per Q2 review.</div>
+                              </div>
+                              <span class="cw-ch-format text">Text</span>
+                              <span class="cw-ch-status">Ready</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="cw-panel">
+                          <div class="cw-panel-head">
+                            <span class="cw-section-title">Infographic preview</span>
+                          </div>
+                          <div class="cw-preview-body">
+                            <div class="cw-infographic">
+                              <div class="cw-ig-title">Rate Facts · Q2 2026</div>
+                              <div class="cw-ig-sub">From verified ground truth</div>
+                              <div class="cw-ig-chart">
+                                <div class="cw-ig-bar low"></div>
+                                <div class="cw-ig-bar mid"></div>
+                                <div class="cw-ig-bar accent"></div>
+                                <div class="cw-ig-bar mid"></div>
+                                <div class="cw-ig-bar low"></div>
+                              </div>
+                              <div class="cw-ig-facts">
+                                <div class="cw-ig-fact"><strong>4.25%</strong>Benchmark rate maintained</div>
+                                <div class="cw-ig-fact"><strong>0%</strong>Devaluation enacted</div>
+                                <div class="cw-ig-fact"><strong>Q2 Review</strong>Official source matched</div>
+                                <div class="cw-ig-fact"><strong>Verified</strong>Deviation score 0.09</div>
+                              </div>
+                            </div>
+                            <div class="cw-verified"><i class="ti ti-shield-check"></i> Verified against ground truth</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="cw-deploy">
+                        <div class="cw-deploy-head">
+                          <span class="cw-deploy-title">Deploying response package</span>
+                          <span class="cw-deploy-pct demo-num">5 / 6 live</span>
+                        </div>
+                        <div class="cw-deploy-bar"><div class="cw-deploy-fill"></div></div>
+                        <div class="cw-deploy-channels">
+                          <span class="cw-deploy-chip done"><i class="ti ti-check"></i> X</span>
+                          <span class="cw-deploy-chip done"><i class="ti ti-check"></i> Press</span>
+                          <span class="cw-deploy-chip live"><i class="ti ti-loader"></i> Instagram</span>
+                          <span class="cw-deploy-chip done"><i class="ti ti-check"></i> WhatsApp</span>
+                          <span class="cw-deploy-chip done"><i class="ti ti-check"></i> Facebook</span>
+                          <span class="cw-deploy-chip"><i class="ti ti-clock"></i> LinkedIn</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="experience-dots" id="experienceDots">
+          <button class="experience-dot is-active" data-scene="0" aria-label="Dashboard"></button>
+          <button class="experience-dot" data-scene="1" aria-label="Issues"></button>
+          <button class="experience-dot" data-scene="2" aria-label="Alerts"></button>
+          <button class="experience-dot" data-scene="3" aria-label="Sources"></button>
+          <button class="experience-dot" data-scene="4" aria-label="Source of Truth"></button>
+          <button class="experience-dot" data-scene="5" aria-label="Communication"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+const MOTION = {
+  reveal: { start: 'top 78%', y: 18, duration: 0.9, ease: 'expo.out' },
+  stagger: { tight: 0.06, normal: 0.1, wide: 0.14 },
+  duration: { fast: 0.5, med: 0.8, slow: 1.05 },
+  ease: { out: 'expo.out', ui: 'expo.out', accent: 'expo.out' },
+};
+const REVEAL = MOTION.reveal;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── ACT 4: PRODUCT EXPERIENCE (autoplay slideshow) ─────────────── */
+(function(){
+  const track = document.getElementById('experienceTrack');
+  const mockup = document.getElementById('experienceMockup');
+  const frames = Array.from(document.querySelectorAll('.experience-frame'));
+  const navItems = Array.from(document.querySelectorAll('#experienceSidebar .dash-nav-item[data-step], #experienceSceneChips .dash-nav-item[data-step]'));
+  const urlEl = document.getElementById('experienceUrl');
+  const sceneLabel = document.getElementById('experienceSceneLabel');
+  const demoStepLabel = document.getElementById('demoStepLabel');
+  const demoHint = document.querySelector('#mobileDemoNav .mobile-demo-hint');
+  const demoPrev = document.getElementById('demoPrev');
+  const demoNext = document.getElementById('demoNext');
+  if (!track || !frames.length) return;
+
+  const AUTO_MS = 3000;
+  const dots = Array.from(document.querySelectorAll('#experienceDots .experience-dot'));
+  const scenePlayed = new Set();
+  let currentScene = -1;
+  let autoTimer = null;
+  let inView = false;
+
+  const mobileExperience = window.matchMedia('(max-width: 960px)');
+  function isMobileExperience(){
+    return mobileExperience.matches;
+  }
+
+  function updateMobileChrome(idx){
+    if (demoStepLabel) demoStepLabel.textContent = (idx + 1) + ' / ' + frames.length;
+    if (demoPrev) demoPrev.disabled = false;
+    if (demoNext) demoNext.disabled = false;
+    if (demoHint) demoHint.textContent = 'Auto-playing';
+  }
+
+  function clearAutoplay(){
+    if (autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function scheduleAutoplay(){
+    clearAutoplay();
+    if (reducedMotion || !inView || frames.length < 2) return;
+    autoTimer = setTimeout(() => {
+      goToScene(currentScene + 1, true);
+    }, AUTO_MS);
+  }
+
+  function goToScene(targetIdx, wrap){
+    if (wrap) {
+      const n = frames.length;
+      targetIdx = ((targetIdx % n) + n) % n;
+    } else {
+      targetIdx = Math.max(0, Math.min(frames.length - 1, targetIdx));
+    }
+    setActiveScene(targetIdx);
+    scheduleAutoplay();
+  }
+
+  function runSceneAnimation(idx){
+    if (reducedMotion || scenePlayed.has(idx)) return;
+    scenePlayed.add(idx);
+    const frame = frames[idx];
+    const dur = 0.42;
+    const ease = MOTION.ease.out;
+    const stagger = 0.04;
+    if (idx === 0) {
+      gsap.from(frame.querySelector('.pd-greeting'), {y:4, duration:dur, ease});
+      gsap.from(frame.querySelector('.pd-head'), {y:5, duration:dur, ease, delay:.04});
+      gsap.from(frame.querySelectorAll('.pd-kpi'), {y:6, duration:dur, ease, stagger, delay:.06});
+      if (!isMobileExperience()) {
+        gsap.from(frame.querySelectorAll('.pd-feed-card'), {y:7, duration:.4, ease, stagger, delay:.14});
+        gsap.from(frame.querySelectorAll('.pd-mini'), {y:5, duration:dur, ease, stagger, delay:.24});
+      }
+    }
+    if (idx === 1) {
+      gsap.from(frame.querySelector('.pi-toolbar'), {y:5, duration:dur, ease});
+      gsap.from(frame.querySelectorAll('.pi-card'), {y:7, duration:.4, ease, stagger, delay:.08});
+    }
+    if (idx === 2) {
+      const slaFill = frame.querySelector('.rw-sla-fill');
+      if (slaFill) gsap.fromTo(slaFill, {width:'0%'}, {width:'72%', duration:.9, ease:MOTION.ease.ui});
+      gsap.from(frame.querySelector('.rw-hero'), {y:6, duration:.4, ease});
+      gsap.from(frame.querySelectorAll('.rw-block'), {y:7, duration:.4, ease, stagger, delay:.1});
+      gsap.from(frame.querySelectorAll('.rw-step'), {x:-5, duration:dur, ease, stagger, delay:.18});
+      if (!isMobileExperience()) {
+        gsap.from(frame.querySelectorAll('.rw-task'), {x:5, duration:dur, ease, stagger, delay:.22});
+        gsap.from(frame.querySelectorAll('.rw-asset'), {scale:.98, duration:dur, ease, stagger, delay:.28});
+        gsap.from(frame.querySelectorAll('.rw-queue-item'), {y:4, duration:dur, ease, stagger, delay:.36});
+      }
+    }
+    if (idx === 3) {
+      gsap.from(frame.querySelector('.src-focus'), {y:5, duration:dur, ease});
+      gsap.from(frame.querySelectorAll('.src-kpi'), {y:6, duration:dur, ease, stagger, delay:.06});
+      gsap.from(frame.querySelectorAll('.src-channel'), {y:7, duration:.4, ease, stagger, delay:.12});
+      frame.querySelectorAll('.src-ch-bar-fill').forEach(el => {
+        const w = el.dataset.fill || '0';
+        gsap.fromTo(el, {width:'0%'}, {width:w + '%', duration:.7, ease:MOTION.ease.ui, delay:.28});
+      });
+      if (!isMobileExperience()) {
+        gsap.from(frame.querySelectorAll('.src-driver'), {x:-5, duration:dur, ease, stagger, delay:.3});
+      }
+    }
+    if (idx === 4) {
+      gsap.from(frame.querySelectorAll('.mp-post'), {y:6, duration:dur, ease, stagger});
+      gsap.from(frame.querySelectorAll('.sot-stat'), {y:5, duration:dur, ease, stagger, delay:.24});
+    }
+    if (idx === 5) {
+      const deployFill = frame.querySelector('.cw-deploy-fill');
+      if (deployFill) gsap.fromTo(deployFill, {width:'0%'}, {width:'83%', duration:1, ease:MOTION.ease.ui, delay:.35});
+      gsap.from(frame.querySelector('.cw-alert'), {y:5, duration:dur, ease});
+      gsap.from(frame.querySelectorAll('.cw-channel'), {x:-5, duration:dur, ease, stagger, delay:.08});
+      if (!isMobileExperience()) {
+        gsap.from(frame.querySelector('.cw-infographic'), {scale:.985, duration:.4, ease, delay:.18});
+        gsap.from(frame.querySelector('.cw-verified'), {y:4, duration:dur, ease, delay:.24});
+      }
+      gsap.from(frame.querySelector('.cw-deploy'), {y:6, duration:.4, ease, delay:.28});
+      gsap.from(frame.querySelectorAll('.cw-deploy-chip'), {y:3, duration:dur, ease, stagger, delay:.38});
+    }
+  }
+
+  function setActiveScene(idx){
+    idx = Math.max(0, Math.min(frames.length - 1, idx));
+    if (idx === currentScene) return;
+    const prev = currentScene;
+    currentScene = idx;
+    const frame = frames[idx];
+    const navKey = frame.dataset.nav;
+    const goingForward = prev < 0 || idx > prev || (prev === frames.length - 1 && idx === 0);
+    const goingBack = prev >= 0 && (idx < prev || (prev === 0 && idx === frames.length - 1));
+
+    frames.forEach((f, i) => {
+      const on = i === idx;
+      const isPrev = prev >= 0 && i === prev;
+      f.classList.toggle('is-active', on);
+      f.classList.toggle('is-exit-left', isPrev && goingForward && !on);
+      f.classList.toggle('is-exit-right', isPrev && goingBack && !on);
+      if (on) f.classList.remove('is-exit-left', 'is-exit-right');
+    });
+    navItems.forEach(item => {
+      const step = parseInt(item.dataset.step, 10);
+      item.classList.toggle('active', item.dataset.nav === navKey);
+      item.classList.toggle('is-past', step < idx);
+    });
+
+    if (urlEl && frame.dataset.url) urlEl.textContent = frame.dataset.url;
+    const activeNav = navItems.find(item => item.dataset.nav === navKey && item.closest('#experienceSidebar'));
+    const activeChip = navItems.find(item => item.dataset.nav === navKey && item.closest('#experienceSceneChips'));
+    const labelNav = activeNav || activeChip;
+    const chips = document.getElementById('experienceSceneChips');
+    if (chips && activeChip && isMobileExperience()) {
+      const left = activeChip.offsetLeft - (chips.clientWidth - activeChip.offsetWidth) / 2;
+      chips.scrollTo({left: Math.max(0, left), behavior: 'smooth'});
+    }
+    if (sceneLabel) {
+      const stepNum = labelNav ? String(parseInt(labelNav.dataset.step, 10) + 1).padStart(2, '0') : '';
+      const label = labelNav ? labelNav.dataset.label : '';
+      sceneLabel.textContent = stepNum + ' · ' + label;
+    }
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+    updateMobileChrome(idx);
+
+    if (!reducedMotion) gsap.delayedCall(0.08, () => runSceneAnimation(idx));
+  }
+
+  /* Reduced motion: static stack on desktop; mobile still single-frame carousel, no autoplay */
+  if (reducedMotion && !isMobileExperience()) {
+    frames.forEach(f => f.classList.add('is-active'));
+    frames.forEach((_, i) => runSceneAnimation(i));
+    return;
+  }
+
+  if (!reducedMotion) {
+    gsap.from(mockup, {
+      scrollTrigger:{trigger:track, start:'top 80%', once:true},
+      opacity:0, y:24, scale:.98, duration:.85, ease:'expo.out'
+    });
+  }
+
+  setActiveScene(0);
+
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      inView = entries.some(e => e.isIntersecting);
+      if (inView) scheduleAutoplay();
+      else clearAutoplay();
+    }, { threshold: [0, 0.1, 0.25] });
+    io.observe(track);
+  } else if (!reducedMotion) {
+    inView = true;
+    scheduleAutoplay();
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => goToScene(i, false));
+  });
+  navItems.forEach(item => {
+    item.addEventListener('click', () => goToScene(parseInt(item.dataset.step, 10), false));
+  });
+  if (demoPrev) demoPrev.addEventListener('click', () => goToScene(currentScene - 1, true));
+  if (demoNext) demoNext.addEventListener('click', () => goToScene(currentScene + 1, true));
+  document.querySelectorAll('[data-demo-dir="prev"]').forEach(btn => {
+    btn.addEventListener('click', () => goToScene(currentScene - 1, true));
+  });
+  document.querySelectorAll('[data-demo-dir="next"]').forEach(btn => {
+    btn.addEventListener('click', () => goToScene(currentScene + 1, true));
+  });
+
+  /* Horizontal swipe — passive only so vertical page scroll is never blocked */
+  if (mockup) {
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    mockup.addEventListener('touchstart', (e) => {
+      if (!isMobileExperience() || !e.touches[0]) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+    }, {passive: true});
+    mockup.addEventListener('touchcancel', () => { tracking = false; }, {passive: true});
+    mockup.addEventListener('touchend', (e) => {
+      if (!tracking || !isMobileExperience()) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      if (dx < 0) goToScene(currentScene + 1, true);
+      else goToScene(currentScene - 1, true);
+    }, {passive: true});
+  }
+})();
+
+</script>
+</body>
+</html>
