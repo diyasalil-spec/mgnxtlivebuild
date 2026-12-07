@@ -8,6 +8,7 @@ Things hidden on the site on purpose, so they can be brought back later.
 | 7 Dec 2026 | "Advisor type" row in the People page profile format, and the words "or advisor" in the voices placeholder | People page | Same reason | Remove `data-parked="advisors" hidden` and `display:none` from the row; add "or advisor" back to the line |
 | 7 Dec 2026 | Founding video slot shows Sanjay's photo instead of the video | Home (founding idea block) and Philosophy page (Our foundation) | The video is not shot yet | Replace the photo with the video when it is ready |
 | 7 Dec 2026 | "Investors and partners" voices section | People page, `id="people-voices"` | Only placeholder rows so far; no investor or partner quotes yet | In `index.html`, remove `data-parked="voices" hidden style="display:none"` from the section |
+| 7 Dec 2026 | "Argue with me" section and its card in "From the collective" | Community page, `id="c-argue"` and the card linking to `#c-argue` | Not sure it belongs; removed for now | In `index.html`, remove `data-parked="argue" hidden style="display:none"` from both |
 
 # To do later
 
