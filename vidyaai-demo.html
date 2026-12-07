@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VidyaAI | Product Demo</title>
+<link rel="icon" href="data:image/png;base64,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" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.28.1/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",sans-serif;
+  --bg:#F4F6F3;
+  --surface:#FFFFFF;
+  --panel:#F7F9F6;
+  --side:#EEF3EC;
+  --text1:#1D1D1F;
+  --text2:#515154;
+  --text3:#86868B;
+  --green:#16A34A;
+  --green-ink:#166534;
+  --green-dim:rgba(22,163,74,.10);
+  --green-soft:#DCFCE7;
+  --amber:#B45309;
+  --amber-soft:#FEF3C7;
+  --red:#B91C1C;
+  --red-soft:#FEE2E2;
+  --blue:#1D4ED8;
+  --blue-soft:#DBEAFE;
+  --violet:#5B21B6;
+  --violet-soft:#EDE9FE;
+  --border:rgba(0,0,0,.08);
+  --border2:rgba(0,0,0,.12);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html,body{height:100%}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--text1);
+  -webkit-font-smoothing:antialiased;letter-spacing:-.011em;overflow-x:hidden;
+}
+
+/* ── Page chrome ─────────────────────────────────────────────── */
+.page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.page-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.85rem clamp(1.25rem,5vw,4rem);border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.72);backdrop-filter:blur(32px) saturate(180%);
+  position:sticky;top:0;z-index:40;
+}
+.page-title{font-size:.875rem;font-weight:600}
+.page-bar a{color:var(--text2);text-decoration:none;font-size:.875rem;font-weight:500}
+.page-bar a:hover{color:var(--text1)}
+.stage{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.75rem;padding:2rem clamp(1.25rem,5vw,4rem) 1.25rem;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(22,163,74,.07) 0%,transparent 72%);
+}
+.wrap{position:relative;width:100%;max-width:1200px;padding-inline:clamp(52px,5.5vw,68px)}
+
+/* ── Mockup window ───────────────────────────────────────────── */
+.mock{
+  background:var(--panel);border-radius:28px;overflow:hidden;width:100%;
+  height:min(80dvh,660px,calc(100dvh - 7rem));min-height:520px;
+  display:flex;flex-direction:column;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 24px 60px rgba(0,0,0,.09);
+}
+.bar{
+  padding:10px 16px;background:rgba(255,255,255,.72);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.dots{display:flex;gap:7px;padding:0 4px}
+.dd{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.35)}
+.dd.r{background:radial-gradient(circle at 32% 28%,#FF8E88 0%,#FF5F57 62%,#E04840 100%)}
+.dd.y{background:radial-gradient(circle at 32% 28%,#FFE08A 0%,#FEBC2E 62%,#E0A01A 100%)}
+.dd.g{background:radial-gradient(circle at 32% 28%,#62E078 0%,#28C840 62%,#1AAD32 100%)}
+.scene-label{display:none;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--text3);white-space:nowrap}
+.url{
+  flex:1;min-width:0;background:rgba(0,0,0,.05);border-radius:999px;padding:5px 14px;
+  font-size:11px;color:var(--text3);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.live{
+  display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:600;letter-spacing:.08em;
+  padding:3px 9px;border-radius:100px;background:rgba(22,101,52,.1);border:1px solid rgba(22,101,52,.22);color:var(--green-ink);
+}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+.body{display:grid;grid-template-columns:200px 1fr;flex:1;min-height:0}
+.side{background:var(--side);border-right:1px solid var(--border);padding:1.25rem;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:8px;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.logo img{width:22px;height:22px;object-fit:contain}
+.logo span{font-size:13px;font-weight:600}
+.nav{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;margin-bottom:2px;
+  font-size:12px;color:var(--text2);cursor:pointer;border-left:2px solid transparent;
+  transition:color .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease);
+}
+.nav:hover:not(.active){background:rgba(0,0,0,.035)}
+.nav i{font-size:14px}
+.nav .step{font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--text3);width:14px;font-variant-numeric:tabular-nums}
+.nav.active{background:var(--green-dim);color:var(--green-ink);border-left-color:var(--green)}
+.nav.active .step{color:var(--green)}
+.side-foot{margin-top:auto;padding-top:1rem;border-top:1px solid var(--border);display:flex;gap:7px;font-size:10px;line-height:1.45;color:var(--text3)}
+.side-foot i{font-size:12px;margin-top:1px;color:var(--green)}
+
+/* ── Scenes ──────────────────────────────────────────────────── */
+.viewport{position:relative;min-height:0;overflow:hidden;background:var(--surface)}
+.frame{
+  position:absolute;inset:0;padding:1rem 1.5rem;overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateX(18px) translateY(6px);
+  transition:opacity .6s cubic-bezier(.32,.72,0,1),transform .6s cubic-bezier(.32,.72,0,1),visibility .6s;
+}
+.frame.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.frame.exit-left{transform:translateX(-18px)}
+.intro{margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);flex-shrink:0}
+.eyebrow{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:.25rem}
+.title{font-size:clamp(16px,2vw,20px);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.scene{display:flex;flex-direction:column;gap:.75rem;flex:1;min-height:0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(7px)}
+.frame.is-active .rv{animation:rv .5s var(--ease) forwards;animation-delay:calc(var(--d,0) * 60ms + 120ms)}
+@keyframes rv{to{opacity:1;transform:none}}
+.fill{width:0}
+.frame.is-active .fill{animation:fill .9s var(--ease) forwards;animation-delay:calc(var(--d,0) * 60ms + 300ms)}
+@keyframes fill{to{width:var(--w)}}
+
+/* shared atoms */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.75rem .85rem}
+.soft{background:var(--panel)}
+.label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:.6rem}
+.label.row{display:flex;justify-content:space-between;align-items:center}
+.label.row span:last-child{letter-spacing:.02em;text-transform:none;font-weight:600}
+.grid{display:grid;gap:.6rem}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:600;padding:2px 8px;border-radius:100px;white-space:nowrap}
+.pill i{font-size:10px}
+.p-green{background:var(--green-soft);color:var(--green-ink)}
+.p-amber{background:var(--amber-soft);color:#92400E}
+.p-red{background:var(--red-soft);color:#991B1B}
+.p-blue{background:var(--blue-soft);color:var(--blue)}
+.p-violet{background:var(--violet-soft);color:var(--violet)}
+.p-gray{background:rgba(0,0,0,.05);color:var(--text2)}
+.track{height:5px;border-radius:100px;background:rgba(0,0,0,.06);overflow:hidden}
+.track > div{height:100%;border-radius:100px;background:var(--green)}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+.kpi{position:relative;overflow:hidden;padding:.65rem .75rem .6rem}
+.kpi::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#22C55E,#86EFAC)}
+.kpi.k-blue::after{background:linear-gradient(90deg,#3B82F6,#93C5FD)}
+.kpi.k-amber::after{background:linear-gradient(90deg,#F59E0B,#FCD34D)}
+.kpi-l{font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:.3rem}
+.kpi-v{font-size:19px;font-weight:700;line-height:1}
+.kpi-v small{font-size:11px;color:var(--text3);font-weight:600}
+.kpi-d{display:inline-flex;align-items:center;gap:2px;margin-top:.35rem;font-size:9px;font-weight:600;padding:2px 6px;border-radius:100px;background:var(--green-soft);color:var(--green-ink)}
+
+/* 01 lecture */
+.lec{display:flex;gap:.85rem;align-items:center}
+.thumb{
+  width:132px;height:74px;border-radius:9px;flex-shrink:0;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 70% 30%,#2F7D4A 0%,#123D24 70%);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+}
+.thumb::before{content:'';position:absolute;inset:10px 14px;border:1px dashed rgba(255,255,255,.18);border-radius:4px}
+.thumb .play{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--green-ink);display:flex;align-items:center;justify-content:center;font-size:13px;z-index:1}
+.thumb .dur{position:absolute;right:6px;bottom:5px;font-size:8px;font-weight:600;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:4px}
+.lec-t{font-size:13px;font-weight:600;margin-bottom:.2rem}
+.lec-m{font-size:10px;color:var(--text3);margin-bottom:.45rem}
+.lec .pill{margin-right:4px}
+.assets{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.asset{border:1px solid var(--border);border-radius:9px;padding:.6rem .65rem;background:var(--panel);position:relative;overflow:hidden;min-height:76px;display:flex;flex-direction:column;gap:4px}
+.asset i{font-size:15px;color:var(--green)}
+.asset b{font-size:11px;font-weight:600}
+.asset span{font-size:9px;color:var(--text3)}
+.asset .pill{position:absolute;top:7px;right:7px}
+.asset.ready{border-color:#BBF7D0}
+.asset.gen{border-color:#BFDBFE}
+.asset.gen i{color:var(--blue)}
+.asset.gen::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(59,130,246,.10) 50%,transparent 60%);animation:shimmer 1.8s ease-in-out infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.lo{display:flex;flex-direction:column;gap:.4rem}
+.lo div{display:flex;gap:8px;align-items:center;font-size:10.5px;font-weight:500;padding:.45rem .55rem;border-radius:8px;background:#F0FDF4;border:1px solid #DCFCE7}
+.lo b{font-size:9px;font-weight:700;color:var(--green-ink);min-width:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:10px;font-weight:500;color:var(--green-ink);padding:5px 10px;border-radius:100px;border:1px solid #BBF7D0;background:#F0FDF4;display:inline-flex;align-items:center;gap:4px}
+
+/* 02 assessments */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.seg{display:flex;gap:3px;background:rgba(0,0,0,.04);border:1px solid var(--border);border-radius:8px;padding:3px}
+.seg span{font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;color:var(--text2)}
+.seg span.on{background:var(--green);color:#fff}
+.toggle{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;color:var(--text2)}
+.switch{width:26px;height:15px;border-radius:100px;background:var(--green);position:relative}
+.switch::after{content:'';position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+.q{font-size:11.5px;font-weight:600;line-height:1.45;margin-bottom:.6rem}
+.q small{display:block;font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--text3);margin-bottom:.25rem}
+.opt{display:flex;gap:8px;align-items:center;font-size:10.5px;padding:.45rem .6rem;border-radius:8px;border:1px solid var(--border);margin-bottom:.35rem;color:var(--text2)}
+.opt b{width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.opt.right{border-color:#86EFAC;background:#F0FDF4;color:var(--text1)}
+.opt.right b{background:var(--green);color:#fff}
+.opt.right i{margin-left:auto;color:var(--green)}
+.why{font-size:10px;color:var(--text2);line-height:1.5;padding:.5rem .6rem;border-radius:8px;background:var(--panel);margin-top:.5rem}
+.why b{color:var(--green-ink)}
+.stat-row{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;padding:.45rem 0;border-bottom:1px solid var(--border)}
+.stat-row:last-child{border-bottom:0}
+.stat-row b{font-size:12px}
+
+/* 03 analytics */
+.lvl{display:grid;grid-template-columns:62px 1fr 74px;gap:8px;align-items:center;font-size:10px;padding:.32rem 0}
+.lvl span:first-child{font-weight:600;display:flex;align-items:center;gap:6px}
+.lvl span:first-child::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--c)}
+.lvl .track > div{background:var(--c)}
+.lvl span:last-child{text-align:right;color:var(--text3);font-weight:600}
+.insight{display:flex;gap:8px;font-size:10px;line-height:1.45;padding:.55rem .6rem;border-radius:8px;border:1px solid var(--border);border-left:3px solid var(--c);margin-bottom:.4rem}
+.insight i{color:var(--c);font-size:13px}
+.classes{display:flex;gap:6px}
+
+/* 04 student */
+.subj b{display:block;font-size:11px;font-weight:600;margin:.4rem 0 .15rem}
+.subj .ic{width:24px;height:24px;border-radius:7px;background:var(--green-dim);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:13px}
+.subj .meta{display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-bottom:.4rem}
+.subj .meta strong{color:var(--text1)}
+.chart{width:100%;height:120px;display:block}
+.chart path.line{fill:none;stroke-width:2;stroke-dasharray:600;stroke-dashoffset:600}
+.frame.is-active .chart path.line{animation:draw 1.4s var(--ease) forwards .4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;gap:12px;font-size:9px;color:var(--text3);margin-top:.35rem}
+.legend span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:4px;vertical-align:-1px}
+.list div{display:flex;align-items:center;gap:8px;font-size:10.5px;padding:.42rem 0;border-bottom:1px solid var(--border)}
+.list div:last-child{border-bottom:0}
+.list i{color:var(--green);font-size:13px}
+.list span{margin-left:auto}
+
+/* 05 AI buddy */
+.chat{display:flex;flex-direction:column;gap:.6rem}
+.msg-u{align-self:flex-end;max-width:70%;font-size:10.5px;padding:.55rem .75rem;border-radius:12px 12px 3px 12px;background:var(--green);color:#fff}
+.msg-a{max-width:88%;font-size:10.5px;line-height:1.55;padding:.7rem .8rem;border-radius:12px 12px 12px 3px;background:var(--panel);border:1px solid var(--border)}
+.msg-a .who{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-ink);margin-bottom:.4rem}
+.msg-a .who img{width:14px;height:14px}
+.msg-a ol{padding-left:1.1rem;margin:.3rem 0}
+.msg-a code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;background:rgba(22,163,74,.08);color:var(--green-ink);padding:2px 6px;border-radius:4px}
+.src{display:inline-flex;align-items:center;gap:4px;margin-top:.45rem;font-size:9px;color:var(--text3)}
+.ask{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--text3);padding:.55rem .75rem;border-radius:100px;border:1px solid var(--border2);margin-top:auto}
+.ask i:last-child{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.approach{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.approach span{font-size:10px;font-weight:500;padding:.5rem .55rem;border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;gap:6px;color:var(--text2)}
+.approach span.on{border-color:#86EFAC;background:#F0FDF4;color:var(--green-ink);font-weight:600}
+
+/* 06 career */
+.c-hero{
+  border-radius:12px;padding:1rem 1.15rem;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:radial-gradient(circle at 85% 50%,rgba(134,239,172,.22),transparent 45%),linear-gradient(135deg,#14532D,#166534 60%,#15803D);
+}
+.c-hero small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#BBF7D0;font-weight:600}
+.c-hero h4{font-size:15px;font-weight:700;margin:.25rem 0 .1rem;letter-spacing:-.01em}
+.c-hero p{font-size:10px;color:rgba(255,255,255,.75)}
+.c-stats{display:flex;gap:.5rem}
+.c-stats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:.45rem .65rem;font-size:8.5px;color:rgba(255,255,255,.7)}
+.c-stats b{display:block;font-size:15px;color:#fff}
+.dom b{display:block;font-size:11px;font-weight:600;margin:.45rem 0 .5rem;line-height:1.3}
+.dom .fit{display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-bottom:.3rem}
+.dom .fit strong{color:var(--green-ink);font-size:11px}
+.skills{display:flex;flex-wrap:wrap;gap:5px}
+
+/* 07 institution */
+.tbl{width:100%;border-collapse:collapse;font-size:10.5px}
+.tbl th{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border)}
+.tbl td{padding:.55rem .5rem;border-bottom:1px solid var(--border)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:600}
+.tbl .track{width:90px;display:inline-block;vertical-align:middle;margin-right:6px}
+
+/* nav arrows + dots */
+.arrow{
+  position:absolute;top:50%;z-index:6;width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;font-size:22px;color:var(--text1);
+  background:rgba(255,255,255,.85);box-shadow:0 10px 40px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.06);
+  transform:translateY(-50%);transition:transform .45s cubic-bezier(.32,.72,0,1),background .35s,color .35s;
+}
+.arrow:hover{background:var(--green);color:#fff;transform:translateY(-50%) scale(1.06)}
+.arrow.prev{left:0}.arrow.next{right:0}
+.dotbar{display:flex;gap:8px;justify-content:center;align-items:center;padding:6px 0 2px}
+.dot{width:6px;height:6px;border-radius:3px;border:none;cursor:pointer;background:rgba(0,0,0,.16);transition:background .35s,width .35s}
+.dot.on{background:var(--green);width:22px}
+
+@media (max-width:960px){
+  .wrap{padding-inline:0}
+  .arrow{display:none}
+  .mock{height:auto;min-height:0;border-radius:16px}
+  .body{grid-template-columns:1fr}
+  .side,.url,.live{display:none}
+  .scene-label{display:inline-block}
+  .viewport{height:600px}
+  .viewport::after{content:'';position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(rgba(255,255,255,0),#fff);z-index:2;pointer-events:none}
+  .viewport::after{content:'';position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(rgba(255,255,255,0),#fff);z-index:2;pointer-events:none}
+  .lec .thumb{width:96px;height:58px}
+  .frame{padding:12px 14px}
+  .g2,.g4{grid-template-columns:1fr 1fr}
+  .g3,.assets{grid-template-columns:1fr 1fr}
+  .stack-m{grid-template-columns:1fr !important}
+  .hide-m{display:none !important}
+  .c-stats{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+<style>
+.page-bar{display:none!important}
+html,body{overflow:hidden!important}
+.stage{position:relative}
+@media(min-width:961px){
+.page{min-height:0!important;height:100vh}
+.stage{padding:0!important;gap:0!important;background:none!important;height:100vh;justify-content:stretch!important}
+.wrap{max-width:none!important;padding-inline:0!important;height:100vh}
+.mock{border-radius:0!important;box-shadow:none!important;height:100vh!important;min-height:0!important}
+.bar{display:none!important}
+.arrow{width:38px!important;height:38px!important;font-size:18px!important;top:auto!important;bottom:12px!important;transform:none!important}
+.arrow.prev{left:auto!important;right:60px!important}
+.arrow.next{right:14px!important}
+.arrow:hover,.arrow:active{transform:none!important}
+.dotbar{position:absolute!important;right:112px;bottom:20px;z-index:7;padding:7px 10px!important;margin:0!important;background:rgba(255,255,255,.9);border-radius:99px;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+}
+@media(max-width:960px){
+.stage{padding:10px 10px 12px!important}
+.dots{display:none!important}
+.viewport{height:372px!important}
+}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<div class="page">
+  <header class="page-bar">
+    <div class="page-title">VidyaAI product demo</div>
+    <a href="https://vidyaai.ai">← Back to site</a>
+  </header>
+
+  <main class="stage">
+    <div class="wrap">
+      <button class="arrow prev" data-dir="-1" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+      <button class="arrow next" data-dir="1" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+
+      <div class="mock" id="mock">
+        <div class="bar">
+          <div class="dots"><div class="dd r"></div><div class="dd y"></div><div class="dd g"></div></div>
+          <span class="scene-label" id="sceneLabel">01 · Lecture Studio</span>
+          <div class="url" id="url">vidyaai.ai/teacher/lecture-listings/52</div>
+          <div class="live"><span class="live-dot"></span>Live</div>
+        </div>
+
+        <div class="body">
+          <aside class="side" id="side">
+            <div class="logo"><img src="data:image/png;base64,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" alt=""><span>VidyaAI</span></div>
+            <div class="nav active" data-step="0" data-label="Lecture Studio"><span class="step">01</span><i class="ti ti-video"></i>Lecture Studio</div>
+            <div class="nav" data-step="1" data-label="Assessments"><span class="step">02</span><i class="ti ti-checklist"></i>Assessments</div>
+            <div class="nav" data-step="2" data-label="Class Analytics"><span class="step">03</span><i class="ti ti-chart-dots"></i>Class Analytics</div>
+            <div class="nav" data-step="3" data-label="Student View"><span class="step">04</span><i class="ti ti-school"></i>Student View</div>
+            <div class="nav" data-step="4" data-label="AI Buddy"><span class="step">05</span><i class="ti ti-sparkles"></i>AI Buddy</div>
+            <div class="nav" data-step="5" data-label="Career Intelligence"><span class="step">06</span><i class="ti ti-route"></i>Career Intelligence</div>
+            <div class="nav" data-step="6" data-label="Institution"><span class="step">07</span><i class="ti ti-building-community"></i>Institution</div>
+            <div class="side-foot"><i class="ti ti-lock"></i><span>Institution workspace · role-based access</span></div>
+          </aside>
+
+          <div class="viewport" id="viewport">
+
+            <!-- 01 Lecture Studio -->
+            <section class="frame is-active" data-url="vidyaai.ai/teacher/lecture-listings/52">
+              <div class="intro"><span class="eyebrow">Lecture intelligence</span><h3 class="title">Upload a lecture. Get everything from it.</h3></div>
+              <div class="scene">
+                <div class="card lec rv" style="--d:0">
+                  <div class="thumb"><div class="play"><i class="ti ti-player-play-filled"></i></div><span class="dur">1:20:04</span></div>
+                  <div style="flex:1;min-width:0">
+                    <div class="lec-t">Understanding Neural Networks</div>
+                    <div class="lec-m">Data Science and AI · Neural Networks · VidyaAI Classes</div>
+                    <span class="pill p-green"><i class="ti ti-circle-check"></i>Processed by VidyaAI</span><span class="pill p-gray">Recorded lecture</span>
+                  </div>
+                  <span class="pill p-blue hide-m"><i class="ti ti-language"></i>English</span>
+                </div>
+                <div class="grid stack-m grow" style="grid-template-columns:1.45fr 1fr">
+                  <div class="card rv" style="--d:1">
+                    <div class="label row"><span>Generated from this lecture</span><span style="color:var(--green-ink)">5 / 6 ready</span></div>
+                    <div class="assets">
+                      <div class="asset ready rv" style="--d:2"><span class="pill p-green">Ready</span><i class="ti ti-highlight"></i><b>Highlights</b><span>8 sections</span></div>
+                      <div class="asset ready rv hide-m" style="--d:3"><span class="pill p-green">Ready</span><i class="ti ti-align-left"></i><b>Summary</b><span>2 min read</span></div>
+                      <div class="asset ready rv" style="--d:4"><span class="pill p-green">Ready</span><i class="ti ti-notebook"></i><b>Notes</b><span>6 topics</span></div>
+                      <div class="asset ready rv" style="--d:5"><span class="pill p-green">Ready</span><i class="ti ti-list-check"></i><b>MCQs</b><span>12 questions</span></div>
+                      <div class="asset ready rv hide-m" style="--d:6"><span class="pill p-green">Ready</span><i class="ti ti-help-hexagon"></i><b>Questions</b><span>Short + long</span></div>
+                      <div class="asset gen rv" style="--d:7"><span class="pill p-blue">Generating</span><i class="ti ti-file-pencil"></i><b>Assignments</b><span>3 drafts</span></div>
+                    </div>
+                  </div>
+                  <div class="card rv" style="--d:2">
+                    <div class="label">Learning outcomes</div>
+                    <div class="lo">
+                      <div><b>LO1</b>Explain deep learning foundations</div>
+                      <div><b>LO2</b>Train logistic regression as a neuron</div>
+                      <div><b>LO3</b>Distinguish softmax classification</div>
+                      <div><b>LO4</b>Design hidden-layer networks</div>
+                      <div class="hide-m"><b>LO5</b>Apply batching and backpropagation</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="rv hide-m" style="--d:6">
+                  <div class="label">AI-suggested questions for students</div>
+                  <div class="chips">
+                    <span class="chip"><i class="ti ti-sparkles"></i>What is deep learning about?</span>
+                    <span class="chip"><i class="ti ti-sparkles"></i>How does logistic regression work?</span>
+                    <span class="chip hide-m"><i class="ti ti-sparkles"></i>Can logistic regression be a neural network?</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 02 Assessments -->
+            <section class="frame" data-url="vidyaai.ai/teacher/lecture-listings/52?tab=mcq">
+              <div class="intro"><span class="eyebrow">Assessment</span><h3 class="title">An MCQ bank, auto-generated and adaptive.</h3></div>
+              <div class="scene">
+                <div class="toolbar rv" style="--d:0">
+                  <div class="seg"><span class="on">MCQ</span><span>Questions</span><span>Assignments</span></div>
+                  <div class="toggle">Adaptive mode <span class="switch"></span></div>
+                </div>
+                <div class="grid stack-m grow" style="grid-template-columns:1.5fr 1fr">
+                  <div class="card rv" style="--d:1">
+                    <div class="q"><small>QUESTION 1 OF 12</small>Why is logistic regression a natural starting point for building neural-network intuition?</div>
+                    <div class="opt rv" style="--d:2"><b>a</b>It performs multi-layer feature extraction</div>
+                    <div class="opt right rv" style="--d:3"><b>b</b>It is a one-neuron network: a linear step plus an activation<i class="ti ti-circle-check-filled"></i></div>
+                    <div class="opt rv" style="--d:4"><b>c</b>It requires softmax to produce binary outputs</div>
+                    <div class="opt rv" style="--d:5"><b>d</b>It only works on one-dimensional inputs</div>
+                    <div class="why rv" style="--d:6"><b>Why: </b>The lecture frames logistic regression as <em>Wx + b</em> followed by a sigmoid, the same building block every neuron uses.</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:.6rem">
+                    <div class="grid g2">
+                      <div class="card kpi rv" style="--d:2"><div class="kpi-l">MCQ submission</div><div class="kpi-v num">87%</div><span class="kpi-d"><i class="ti ti-arrow-up"></i>9%</span></div>
+                      <div class="card kpi k-blue rv" style="--d:3"><div class="kpi-l">Assignments</div><div class="kpi-v num">67%</div><span class="kpi-d"><i class="ti ti-arrow-up"></i>5%</span></div>
+                    </div>
+                    <div class="card rv" style="--d:4">
+                      <div class="label">Assignment pipeline</div>
+                      <div class="stat-row"><span>Assigned</span><b class="num">5</b></div>
+                      <div class="stat-row"><span>Assessed by AI</span><b class="num">1</b></div>
+                      <div class="stat-row"><span>Awaiting review</span><span class="pill p-amber">4 pending</span></div>
+                    </div>
+                    <div class="card soft rv" style="--d:5">
+                      <div class="label">Generated per lecture</div>
+                      <div class="chips"><span class="pill p-green">12 MCQs</span><span class="pill p-violet">8 short</span><span class="pill p-blue">4 long</span><span class="pill p-gray">3 assignments</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 03 Class Analytics -->
+            <section class="frame" data-url="vidyaai.ai/teacher/class-analytics">
+              <div class="intro"><span class="eyebrow">Class analytics</span><h3 class="title">Know who is falling behind, early.</h3></div>
+              <div class="scene">
+                <div class="toolbar rv" style="--d:0">
+                  <div class="seg"><span class="on">CS 3-A · 20 students</span><span>BBA · 25 students</span></div>
+                  <span class="pill p-gray hide-m"><i class="ti ti-calendar"></i>This term</span>
+                </div>
+                <div class="grid g4">
+                  <div class="card kpi rv" style="--d:1"><div class="kpi-l">Active students</div><div class="kpi-v num">43 <small>/ 45</small></div><span class="kpi-d"><i class="ti ti-arrow-up"></i>4%</span></div>
+                  <div class="card kpi rv" style="--d:2"><div class="kpi-l">MCQ submission</div><div class="kpi-v num">87%</div><span class="kpi-d"><i class="ti ti-arrow-up"></i>9%</span></div>
+                  <div class="card kpi k-blue rv" style="--d:3"><div class="kpi-l">Assignment submission</div><div class="kpi-v num">67%</div><span class="kpi-d"><i class="ti ti-arrow-up"></i>5%</span></div>
+                  <div class="card kpi k-amber rv" style="--d:4"><div class="kpi-l">Average score</div><div class="kpi-v num">73%</div><span class="kpi-d"><i class="ti ti-arrow-up"></i>3%</span></div>
+                </div>
+                <div class="grid stack-m grow" style="grid-template-columns:1.2fr 1fr">
+                  <div class="card rv" style="--d:3">
+                    <div class="label">Understanding level</div>
+                    <div class="spread">
+                    <div class="lvl" style="--c:#166534"><span>Level A</span><div class="track"><div class="fill" style="--w:16%;--d:1"></div></div><span>7 · 16%</span></div>
+                    <div class="lvl" style="--c:#16A34A"><span>Level B</span><div class="track"><div class="fill" style="--w:36%;--d:2"></div></div><span>16 · 36%</span></div>
+                    <div class="lvl" style="--c:#84CC16"><span>Level C</span><div class="track"><div class="fill" style="--w:24%;--d:3"></div></div><span>11 · 24%</span></div>
+                    <div class="lvl" style="--c:#F59E0B"><span>Level D</span><div class="track"><div class="fill" style="--w:16%;--d:4"></div></div><span>7 · 16%</span></div>
+                    <div class="lvl" style="--c:#64748B"><span>Level E</span><div class="track"><div class="fill" style="--w:4%;--d:5"></div></div><span>2 · 4%</span></div>
+                    </div>
+                  </div>
+                  <div class="card rv" style="--d:4">
+                    <div class="label">Teacher insights</div>
+                    <div class="insight" style="--c:#DC2626"><i class="ti ti-alert-triangle"></i><span>9 students are at Level D/E. Start remediation in BBA.</span></div>
+                    <div class="insight" style="--c:#16A34A"><i class="ti ti-circle-check"></i><span>51% are Level A/B. CS 3-A peers can support weaker cohorts.</span></div>
+                    <div class="insight hide-m" style="--c:#64748B"><i class="ti ti-trending-down"></i><span>11 Level C students are borderline. A light nudge now keeps them on track.</span></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 04 Student View -->
+            <section class="frame" data-url="vidyaai.ai/student/dashboard">
+              <div class="intro"><span class="eyebrow">For students</span><h3 class="title">A personal learning cockpit for every student.</h3></div>
+              <div class="scene">
+                <div class="grid g4">
+                  <div class="card subj rv" style="--d:0"><div class="ic"><i class="ti ti-network"></i></div><b>Computer Networks</b><div class="meta"><span>Level <strong>D</strong></span><span><strong>44%</strong></span></div><div class="track"><div class="fill" style="--w:44%;--d:1;background:#F59E0B"></div></div></div>
+                  <div class="card subj rv" style="--d:1"><div class="ic"><i class="ti ti-binary-tree"></i></div><b>Data Structures</b><div class="meta"><span>Level <strong>B</strong></span><span><strong>88%</strong></span></div><div class="track"><div class="fill" style="--w:88%;--d:2"></div></div></div>
+                  <div class="card subj rv" style="--d:2"><div class="ic"><i class="ti ti-database"></i></div><b>Database Systems</b><div class="meta"><span>Level <strong>C</strong></span><span><strong>60%</strong></span></div><div class="track"><div class="fill" style="--w:60%;--d:3;background:#84CC16"></div></div></div>
+                  <div class="card subj rv" style="--d:3"><div class="ic"><i class="ti ti-cpu"></i></div><b>Operating Systems</b><div class="meta"><span>Level <strong>C</strong></span><span><strong>66%</strong></span></div><div class="track"><div class="fill" style="--w:66%;--d:4;background:#84CC16"></div></div></div>
+                </div>
+                <div class="grid stack-m grow" style="grid-template-columns:1.5fr 1fr">
+                  <div class="card rv" style="--d:3">
+                    <div class="label row"><span>Score progression</span><span style="color:var(--text3)">Jul – Dec</span></div>
+                    <svg class="chart" viewBox="0 0 400 120" preserveAspectRatio="none">
+                      <g stroke="rgba(0,0,0,.06)" stroke-width="1"><line x1="0" y1="20" x2="400" y2="20"/><line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="100" x2="400" y2="100"/></g>
+                      <path class="line" stroke="#16A34A" d="M0,22 C40,30 60,42 80,40 S140,18 160,20 S220,28 240,30 S300,36 320,34 S380,20 400,20"/>
+                      <path class="line" stroke="#3B82F6" d="M0,84 C40,72 60,62 80,60 S140,72 160,74 S220,58 240,60 S300,56 320,54 S380,62 400,64"/>
+                      <path class="line" stroke="#F59E0B" d="M0,66 C40,80 60,92 80,90 S140,70 160,72 S220,86 240,86 S300,86 320,86 S380,74 400,70"/>
+                    </svg>
+                    <div class="legend"><span style="--c:#16A34A">Data Structures</span><span style="--c:#3B82F6">Operating Systems</span><span style="--c:#F59E0B">Computer Networks</span></div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:.6rem">
+                    <div class="grid g3">
+                      <div class="card kpi rv" style="--d:4"><div class="kpi-l">Pending</div><div class="kpi-v num">1</div></div>
+                      <div class="card kpi rv" style="--d:5"><div class="kpi-l">Completed</div><div class="kpi-v num">9</div></div>
+                      <div class="card kpi k-blue rv" style="--d:6"><div class="kpi-l">Missed</div><div class="kpi-v num">0</div></div>
+                    </div>
+                    <div class="card list rv" style="--d:6">
+                      <div class="label" style="margin-bottom:.2rem">Recommended chapters</div>
+                      <div><i class="ti ti-target-arrow"></i>OSI Model<span class="pill p-amber">Networks</span></div>
+                      <div><i class="ti ti-target-arrow"></i>SQL Joins<span class="pill p-green">Databases</span></div>
+                      <div class="hide-m"><i class="ti ti-target-arrow"></i>Processes<span class="pill p-blue">OS</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 05 AI Buddy -->
+            <section class="frame" data-url="vidyaai.ai/chat-bot">
+              <div class="intro"><span class="eyebrow">AI Buddy</span><h3 class="title">A doubt-solver that knows the syllabus.</h3></div>
+              <div class="scene">
+                <div class="grid stack-m" style="grid-template-columns:1.55fr 1fr;flex:1">
+                  <div class="card chat rv" style="--d:0">
+                    <div class="msg-u rv" style="--d:1">How do I perform Gauss backward interpolation?</div>
+                    <div class="msg-a rv" style="--d:3">
+                      <div class="who"><img src="data:image/png;base64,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" alt="">VidyaAI</div>
+                      Use it to estimate values near the <b>end</b> of an equally spaced table:
+                      <ol>
+                        <li>Arrange the data with equally spaced x-values</li>
+                        <li>Pick the last value as the base point</li>
+                        <li>Compute backward differences of y</li>
+                        <li>Find <code>p = (x − xₙ) / h</code> and apply the formula</li>
+                      </ol>
+                      <code>y(x) = yₙ + p∇yₙ + p(p+1)/2! ∇²yₙ + …</code>
+                      <div class="src"><i class="ti ti-book-2"></i>Grounded in: Numerical Analysis · Gauss Forward and Backward Interpolation</div>
+                    </div>
+                    <div class="ask rv" style="--d:5"><i class="ti ti-message-circle"></i>Ask about any lecture…<i class="ti ti-arrow-up"></i></div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:.6rem">
+                    <div class="card rv" style="--d:2">
+                      <div class="label">Explain it my way</div>
+                      <div class="approach">
+                        <span><i class="ti ti-book"></i>Theory</span>
+                        <span class="on"><i class="ti ti-flask"></i>Practical</span>
+                        <span><i class="ti ti-world"></i>Real-life</span>
+                        <span><i class="ti ti-briefcase"></i>Case study</span>
+                      </div>
+                    </div>
+                    <div class="card list rv" style="--d:4">
+                      <div class="label" style="margin-bottom:.2rem">Personalised for you</div>
+                      <div><i class="ti ti-sparkles"></i>Difference tables</div>
+                      <div><i class="ti ti-sparkles"></i>Newton vs Gauss methods</div>
+                      <div class="hide-m"><i class="ti ti-sparkles"></i>Central difference interpolation</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 06 Career Intelligence -->
+            <section class="frame" data-url="vidyaai.ai/student/career-intelligence">
+              <div class="intro"><span class="eyebrow">Career intelligence</span><h3 class="title">From classroom to career, backed by data.</h3></div>
+              <div class="scene">
+                <div class="c-hero rv" style="--d:0">
+                  <div><small>Strongest path right now</small><h4>Software Engineering · 93% fit</h4><p>Based on subject scores, skills and learning signals.</p></div>
+                  <div class="c-stats"><div><b class="num">10</b>Domains mapped</div><div><b class="num">4</b>Subjects profiled</div><div><b class="num">16</b>Skills profiled</div></div>
+                </div>
+                <div class="grid g4">
+                  <div class="card dom rv" style="--d:1"><span class="pill p-blue"><i class="ti ti-rocket"></i>High growth</span><b>Software Engineering</b><div class="fit"><span>Fit</span><strong>93%</strong></div><div class="track"><div class="fill" style="--w:93%;--d:2"></div></div></div>
+                  <div class="card dom rv" style="--d:2"><span class="pill p-blue"><i class="ti ti-rocket"></i>High growth</span><b>Backend Development</b><div class="fit"><span>Fit</span><strong>90%</strong></div><div class="track"><div class="fill" style="--w:90%;--d:3"></div></div></div>
+                  <div class="card dom rv" style="--d:3"><span class="pill p-green"><i class="ti ti-trending-up"></i>Steady growth</span><b>Full Stack Development</b><div class="fit"><span>Fit</span><strong>86%</strong></div><div class="track"><div class="fill" style="--w:86%;--d:4"></div></div></div>
+                  <div class="card dom rv" style="--d:4"><span class="pill p-violet"><i class="ti ti-sparkles"></i>Emerging</span><b>Data Engineering</b><div class="fit"><span>Fit</span><strong>82%</strong></div><div class="track"><div class="fill" style="--w:82%;--d:5"></div></div></div>
+                </div>
+                <div class="grid stack-m grow" style="grid-template-columns:1fr 1fr">
+                  <div class="card rv" style="--d:4">
+                    <div class="label">What drives the match</div>
+                    <div class="spread">
+                    <div class="lvl" style="--c:#16A34A;grid-template-columns:110px 1fr 40px"><span>Data Structures</span><div class="track"><div class="fill" style="--w:88%;--d:5"></div></div><span>88%</span></div>
+                    <div class="lvl" style="--c:#16A34A;grid-template-columns:110px 1fr 40px"><span>Operating Systems</span><div class="track"><div class="fill" style="--w:66%;--d:6"></div></div><span>66%</span></div>
+                    <div class="lvl" style="--c:#84CC16;grid-template-columns:110px 1fr 40px"><span>Databases</span><div class="track"><div class="fill" style="--w:60%;--d:7"></div></div><span>60%</span></div>
+                    <div class="lvl" style="--c:#F59E0B;grid-template-columns:110px 1fr 40px"><span>Computer Networks</span><div class="track"><div class="fill" style="--w:44%;--d:8"></div></div><span>44%</span></div>
+                    </div>
+                  </div>
+                  <div class="card rv" style="--d:5">
+                    <div class="label">Profile signals</div>
+                    <div class="skills">
+                      <span class="pill p-green">Algorithms</span><span class="pill p-green">Problem solving</span><span class="pill p-green">OOP</span>
+                      <span class="pill p-blue">SQL for Data Science</span><span class="pill p-blue">Linux Fundamentals</span>
+                      <span class="pill p-violet">Hackathon lead</span><span class="pill p-gray">Coursera · DSA</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 07 Institution -->
+            <section class="frame" data-url="vidyaai.ai/admin/dashboard">
+              <div class="intro"><span class="eyebrow">For institutions</span><h3 class="title">Learning intelligence across every class.</h3></div>
+              <div class="scene">
+                <div class="grid g4">
+                  <div class="card kpi rv" style="--d:0"><div class="kpi-l">Active students</div><div class="kpi-v num">79 <small>/ 84</small></div><span class="kpi-d"><i class="ti ti-arrow-up"></i>6%</span></div>
+                  <div class="card kpi rv" style="--d:1"><div class="kpi-l">MCQ submission</div><div class="kpi-v num">88%</div><span class="kpi-d"><i class="ti ti-arrow-up"></i>7%</span></div>
+                  <div class="card kpi k-blue rv" style="--d:2"><div class="kpi-l">Assignment submission</div><div class="kpi-v num">70%</div><span class="kpi-d"><i class="ti ti-arrow-up"></i>4%</span></div>
+                  <div class="card kpi k-amber rv" style="--d:3"><div class="kpi-l">Lectures published</div><div class="kpi-v num">33</div><span class="kpi-d"><i class="ti ti-arrow-up"></i>11</span></div>
+                </div>
+                <div class="grid stack-m grow" style="grid-template-columns:1.6fr 1fr">
+                  <div class="card rv" style="--d:3">
+                    <div class="label">Classes</div>
+                    <table class="tbl">
+                      <thead><tr><th>Class</th><th>Students</th><th class="hide-m">Lectures</th><th>Level A/B share</th></tr></thead>
+                      <tbody>
+                        <tr><td>CS 3-A</td><td class="num">20</td><td class="num hide-m">8</td><td><span class="track"><div class="fill" style="--w:78%;--d:4"></div></span><span class="num">78%</span></td></tr>
+                        <tr><td>BBA</td><td class="num">25</td><td class="num hide-m">9</td><td><span class="track"><div class="fill" style="--w:52%;--d:5"></div></span><span class="num">52%</span></td></tr>
+                        <tr><td>Mech Engineering</td><td class="num">24</td><td class="num hide-m">7</td><td><span class="track"><div class="fill" style="--w:46%;--d:6"></div></span><span class="num">46%</span></td></tr>
+                        <tr><td>B.Arch Studio IV</td><td class="num">15</td><td class="num hide-m">9</td><td><span class="track"><div class="fill" style="--w:27%;--d:7;background:#F59E0B"></div></span><span class="num">27%</span> <span class="pill p-amber hide-m">Watch</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="card rv" style="--d:4">
+                    <div class="label">Admin insights</div>
+                    <div class="insight" style="--c:#DC2626"><i class="ti ti-alert-triangle"></i><span>16 students at Level D/E. Start remediation in B.Arch Studio IV.</span></div>
+                    <div class="insight" style="--c:#F59E0B"><i class="ti ti-user-exclamation"></i><span>5 inactive students need re-engagement this week.</span></div>
+                    <div class="insight hide-m" style="--c:#16A34A"><i class="ti ti-circle-check"></i><span>51% of enrolled students are at Level A/B.</span></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dotbar" id="dots"></div>
+  </main>
+</div>
+
+<script>
+(function () {
+  const AUTO_MS = 4000;
+  const frames = [...document.querySelectorAll('.frame')];
+  const navs = [...document.querySelectorAll('.nav')];
+  const url = document.getElementById('url');
+  const label = document.getElementById('sceneLabel');
+  const dotsEl = document.getElementById('dots');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dots = frames.map((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'dot';
+    b.setAttribute('aria-label', navs[i].dataset.label);
+    b.onclick = () => go(i);
+    dotsEl.appendChild(b);
+    return b;
+  });
+  let cur = -1, timer = null;
+
+  function show(i) {
+    const prev = cur;
+    cur = (i + frames.length) % frames.length;
+    frames.forEach((f, k) => {
+      f.classList.toggle('is-active', k === cur);
+      f.classList.toggle('exit-left', k === prev && k !== cur);
+    });
+    navs.forEach((n, k) => n.classList.toggle('active', k === cur));
+    dots.forEach((d, k) => d.classList.toggle('on', k === cur));
+    url.textContent = frames[cur].dataset.url;
+    label.textContent = String(cur + 1).padStart(2, '0') + ' · ' + navs[cur].dataset.label;
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!reduced) timer = setTimeout(() => go(cur + 1), AUTO_MS);
+  }
+  function go(i) { show(i); schedule(); }
+
+  navs.forEach((n, k) => n.addEventListener('click', () => go(k)));
+  document.querySelectorAll('.arrow').forEach(a => a.addEventListener('click', () => go(cur + Number(a.dataset.dir))));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+
+  const mock = document.getElementById('mock');
+  let sx = 0;
+  mock.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  mock.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 56) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  const params = new URLSearchParams(location.search);
+  const start = Math.max(0, Math.min(frames.length - 1, Number(params.get('scene') || 1) - 1));
+  if (params.has('pause')) show(start); else go(start);
+})();
+</script>
+</body>
+</html>
